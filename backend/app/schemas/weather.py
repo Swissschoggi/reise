@@ -1,37 +1,39 @@
-from __future__ import annotations
-
 from datetime import date
 from uuid import UUID
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 
 from app.schemas.common import TimestampSchema
 
 
 class WeatherRecordCreate(BaseModel):
-    date: date
+    record_date: date = Field(alias="date")
     temp_high: float | None = None
     temp_low: float | None = None
     condition: str | None = None
     data: dict | None = None
     place_id: UUID
 
+    model_config = ConfigDict(populate_by_name=True)
+
 
 class WeatherRecordUpdate(BaseModel):
-    date: date | None = None
+    record_date: date | None = Field(None, alias="date")
     temp_high: float | None = None
     temp_low: float | None = None
     condition: str | None = None
     data: dict | None = None
+
+    model_config = ConfigDict(populate_by_name=True)
 
 
 class WeatherRecordRead(TimestampSchema):
     id: UUID
-    date: date
+    record_date: date = Field(alias="date")
     temp_high: float | None = None
     temp_low: float | None = None
     condition: str | None = None
     data: dict | None = None
     place_id: UUID
 
-    model_config = ConfigDict(from_attributes=True)
+    model_config = ConfigDict(from_attributes=True, populate_by_name=True)

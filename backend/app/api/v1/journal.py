@@ -48,7 +48,7 @@ async def create_journal_entry(
     db: AsyncSession = Depends(get_db),
     user: User = Depends(get_current_user),
 ) -> JournalEntry:
-    entry = JournalEntry(**body.model_dump())
+    entry = JournalEntry(**body.model_dump(by_alias=True))
     db.add(entry)
     await db.commit()
     await db.refresh(entry)
@@ -66,7 +66,7 @@ async def update_journal_entry(
     entry = result.scalar_one_or_none()
     if not entry:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Journal entry not found")
-    for key, value in body.model_dump(exclude_unset=True).items():
+    for key, value in body.model_dump(by_alias=True, exclude_unset=True).items():
         setattr(entry, key, value)
     await db.commit()
     await db.refresh(entry)

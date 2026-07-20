@@ -51,7 +51,7 @@ async def create_activity(
     db: AsyncSession = Depends(get_db),
     user: User = Depends(get_current_user),
 ) -> Activity:
-    activity = Activity(**body.model_dump())
+    activity = Activity(**body.model_dump(by_alias=True))
     db.add(activity)
     await db.commit()
     await db.refresh(activity)
@@ -69,7 +69,7 @@ async def update_activity(
     activity = result.scalar_one_or_none()
     if not activity:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Activity not found")
-    for key, value in body.model_dump(exclude_unset=True).items():
+    for key, value in body.model_dump(by_alias=True, exclude_unset=True).items():
         setattr(activity, key, value)
     await db.commit()
     await db.refresh(activity)

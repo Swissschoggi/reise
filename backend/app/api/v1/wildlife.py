@@ -51,7 +51,7 @@ async def create_wildlife_sighting(
     db: AsyncSession = Depends(get_db),
     user: User = Depends(get_current_user),
 ) -> WildlifeSighting:
-    sighting = WildlifeSighting(**body.model_dump())
+    sighting = WildlifeSighting(**body.model_dump(by_alias=True))
     db.add(sighting)
     await db.commit()
     await db.refresh(sighting)
@@ -69,7 +69,7 @@ async def update_wildlife_sighting(
     sighting = result.scalar_one_or_none()
     if not sighting:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Sighting not found")
-    for key, value in body.model_dump(exclude_unset=True).items():
+    for key, value in body.model_dump(by_alias=True, exclude_unset=True).items():
         setattr(sighting, key, value)
     await db.commit()
     await db.refresh(sighting)

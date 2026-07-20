@@ -1,9 +1,7 @@
-from __future__ import annotations
-
 from datetime import date
 from uuid import UUID
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 
 from app.schemas.common import TimestampSchema
 
@@ -12,16 +10,20 @@ class WildlifeSightingCreate(BaseModel):
     species: str
     count: int | None = None
     notes: str | None = None
-    date: date | None = None
+    sighting_date: date | None = Field(None, alias="date")
     place_id: UUID
     trip_id: UUID | None = None
+
+    model_config = ConfigDict(populate_by_name=True)
 
 
 class WildlifeSightingUpdate(BaseModel):
     species: str | None = None
     count: int | None = None
     notes: str | None = None
-    date: date | None = None
+    sighting_date: date | None = Field(None, alias="date")
+
+    model_config = ConfigDict(populate_by_name=True)
 
 
 class WildlifeSightingRead(TimestampSchema):
@@ -29,8 +31,8 @@ class WildlifeSightingRead(TimestampSchema):
     species: str
     count: int | None = None
     notes: str | None = None
-    date: date | None = None
+    sighting_date: date | None = Field(None, alias="date")
     place_id: UUID
     trip_id: UUID | None = None
 
-    model_config = ConfigDict(from_attributes=True)
+    model_config = ConfigDict(from_attributes=True, populate_by_name=True)

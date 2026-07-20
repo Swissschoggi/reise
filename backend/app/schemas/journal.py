@@ -1,9 +1,7 @@
-from __future__ import annotations
-
 from datetime import date
 from uuid import UUID
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 
 from app.schemas.common import TimestampSchema
 
@@ -11,23 +9,27 @@ from app.schemas.common import TimestampSchema
 class JournalEntryCreate(BaseModel):
     title: str
     content: str
-    date: date | None = None
+    entry_date: date | None = Field(None, alias="date")
     place_id: UUID
     trip_id: UUID | None = None
+
+    model_config = ConfigDict(populate_by_name=True)
 
 
 class JournalEntryUpdate(BaseModel):
     title: str | None = None
     content: str | None = None
-    date: date | None = None
+    entry_date: date | None = Field(None, alias="date")
+
+    model_config = ConfigDict(populate_by_name=True)
 
 
 class JournalEntryRead(TimestampSchema):
     id: UUID
     title: str
     content: str
-    date: date | None = None
+    entry_date: date | None = Field(None, alias="date")
     place_id: UUID
     trip_id: UUID | None = None
 
-    model_config = ConfigDict(from_attributes=True)
+    model_config = ConfigDict(from_attributes=True, populate_by_name=True)

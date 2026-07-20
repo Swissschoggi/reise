@@ -45,7 +45,7 @@ async def create_weather_record(
     db: AsyncSession = Depends(get_db),
     user: User = Depends(get_current_user),
 ) -> WeatherRecord:
-    record = WeatherRecord(**body.model_dump())
+    record = WeatherRecord(**body.model_dump(by_alias=True))
     db.add(record)
     await db.commit()
     await db.refresh(record)
@@ -63,7 +63,7 @@ async def update_weather_record(
     record = result.scalar_one_or_none()
     if not record:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Weather record not found")
-    for key, value in body.model_dump(exclude_unset=True).items():
+    for key, value in body.model_dump(by_alias=True, exclude_unset=True).items():
         setattr(record, key, value)
     await db.commit()
     await db.refresh(record)
