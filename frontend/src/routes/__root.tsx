@@ -15,15 +15,24 @@ function RootLayout() {
 
   if (!token && !isPublic) {
     return (
-      <div className="flex h-dvh items-center justify-center bg-neutral-950 px-4">
-        <div className="text-center space-y-4">
-          <h1 className="text-3xl font-light tracking-widest text-neutral-100">REISE</h1>
-          <p className="text-xs tracking-widest text-neutral-600">JOURNAL</p>
-          <div className="pt-4 space-y-2">
-            <Link to="/login" className="block border border-neutral-700 bg-neutral-800 px-6 py-3 text-sm tracking-widest text-neutral-300 hover:bg-neutral-700 hover:text-white transition-colors">
+      <div className="relative flex h-dvh items-center justify-center bg-neutral-950 overflow-hidden">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-neutral-900 via-neutral-950 to-neutral-950" />
+        <div className="relative space-y-10 text-center">
+          <div className="space-y-3">
+            <h1 className="text-5xl font-thin tracking-[0.15em] text-white">REISE</h1>
+            <p className="text-[10px] tracking-[0.3em] text-neutral-700 uppercase">travel journal</p>
+          </div>
+          <div className="space-y-3">
+            <Link
+              to="/login"
+              className="block border border-neutral-800 bg-white/5 px-12 py-3 text-xs tracking-[0.2em] text-neutral-400 hover:bg-white/10 hover:text-white transition-all duration-300"
+            >
               SIGN IN
             </Link>
-            <Link to="/register" className="block text-xs text-neutral-600 hover:text-neutral-400 transition-colors">
+            <Link
+              to="/register"
+              className="block text-[10px] tracking-[0.2em] text-neutral-700 hover:text-neutral-500 transition-colors"
+            >
               CREATE ACCOUNT
             </Link>
           </div>
