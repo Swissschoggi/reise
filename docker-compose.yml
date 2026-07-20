@@ -1,0 +1,37 @@
+services:
+  db:
+    image: postgis/postgis:16-3.4-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-reise}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-reise}
+      POSTGRES_DB: ${POSTGRES_DB:-reise}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U reise"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  reise:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file:
+      - .env
+    environment:
+      - DATABASE_URL=postgresql+asyncpg://${POSTGRES_USER:-reise}:${POSTGRES_PASSWORD:-reise}@db:5432/${POSTGRES_DB:-reise}
+      - SECRET_KEY=${SECRET_KEY:-change-me-to-a-long-random-string}
+      - CORS_ORIGINS=http://localhost:5173,http://localhost:3000
+    ports:
+      - "8000:8000"
+
+volumes:
+  pgdata:

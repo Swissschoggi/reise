@@ -1,0 +1,24 @@
+from sqlalchemy import Float, ForeignKey, Numeric, String, Text
+from sqlalchemy.dialects.postgresql import UUID
+from sqlalchemy.orm import Mapped, mapped_column, relationship
+
+from app.models.base import Base, TimestampMixin, UUIDMixin
+
+
+class Expense(UUIDMixin, TimestampMixin, Base):
+    __tablename__ = "expenses"
+
+    amount: Mapped[float] = mapped_column(Numeric(10, 2), nullable=False)
+    currency: Mapped[str] = mapped_column(String(3), default="CHF")
+    category: Mapped[str | None] = mapped_column(String(128), nullable=True)
+    description: Mapped[str | None] = mapped_column(Text, nullable=True)
+
+    place_id: Mapped[str] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("places.id", ondelete="CASCADE"), nullable=False
+    )
+    place: Mapped["Place"] = relationship("Place")
+
+    trip_id: Mapped[str | None] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("trips.id", ondelete="SET NULL"), nullable=True
+    )
+    trip: Mapped["Trip | None"] = relationship("Trip", back_populates="expenses")
