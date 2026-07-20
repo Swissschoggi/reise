@@ -67,7 +67,7 @@ export default function LoginPage() {
           </button>
         </div>
         <p className="text-center text-xs text-neutral-600">
-          No account?{" "}
+          No account? 
           <Link to="/register" className="text-neutral-400 hover:text-white transition-colors">
             Register
           </Link>
