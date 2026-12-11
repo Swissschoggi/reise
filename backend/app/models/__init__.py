@@ -11,6 +11,7 @@ from app.models.gear import GearItem
 from app.models.user import User
 from app.models.companion import Companion
 from app.models.itinerary import ItineraryItem
+from app.models.cost import ExpensePayment, ExpenseShare, TripParticipant
 
 __all__ = [
     "Base",
@@ -27,4 +28,7 @@ __all__ = [
     "User",
     "Companion",
     "ItineraryItem",
+    "TripParticipant",
+    "ExpenseShare",
+    "ExpensePayment",
 ]

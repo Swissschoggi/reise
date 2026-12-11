@@ -4,7 +4,8 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { TripItinerary } from "@/components/trip/TripItinerary";
-import type { TripRead, PlaceRead, PlaceSummary, JournalEntry, ActivityRead, ExpenseRead, MediaItem, AccommodationRead, GearItemRead } from "@/lib/types";
+import { TripCosts } from "@/components/trip/TripCosts";
+import type { TripRead, PlaceRead, PlaceSummary, JournalEntry, ActivityRead, MediaItem, AccommodationRead, GearItemRead } from "@/lib/types";
 
 export default function TripDetailPage() {
   const { token } = useAuth();
@@ -47,12 +48,6 @@ export default function TripDetailPage() {
   const { data: activities } = useQuery<ActivityRead[]>({
     queryKey: ["activities", tripId],
     queryFn: () => api.getJson(`/v1/activities?trip_id=${tripId}`, token),
-    enabled: !!token,
-  });
-
-  const { data: expenses } = useQuery<ExpenseRead[]>({
-    queryKey: ["expenses", tripId],
-    queryFn: () => api.getJson(`/v1/expenses?trip_id=${tripId}`, token),
     enabled: !!token,
   });
 
@@ -104,8 +99,6 @@ export default function TripDetailPage() {
   }
 
   if (!trip) return <div className="flex h-full items-center justify-center text-xs text-neutral-700">Loading...</div>;
-
-  const totalExpenses = expenses?.reduce((s, e) => s + e.amount, 0) ?? 0;
 
   return (
     <div className="mx-auto max-w-3xl h-full overflow-y-auto p-8">
@@ -207,6 +200,13 @@ export default function TripDetailPage() {
           token={token}
         />
 
+        <TripCosts
+          tripId={tripId}
+          placeId={trip.place_id}
+          currency={trip.currency}
+          token={token}
+        />
+
         {media && media.length > 0 && (
           <section>
             <h2 className="mb-4 text-xs tracking-[0.2em] text-neutral-600">PHOTOS</h2>
@@ -301,31 +301,6 @@ export default function TripDetailPage() {
                   {g.category && <p className="text-[10px] text-neutral-600 uppercase">{g.category}</p>}
                 </div>
               ))}
-            </div>
-          </section>
-        )}
-
-        {expenses && expenses.length > 0 && (
-          <section>
-            <h2 className="mb-4 text-xs tracking-[0.2em] text-neutral-600">EXPENSES</h2>
-            <div className="space-y-2">
-              {expenses.map((e) => (
-                <div key={e.id} className="border-l-2 border-neutral-800 pl-4 py-1 flex items-center gap-3">
-                  <p className="w-14 text-right text-xs text-neutral-100 font-mono">{e.amount.toFixed(2)}</p>
-                  <p className="text-[10px] text-neutral-600">{e.currency}</p>
-                  <p className="text-[10px] text-neutral-600">{e.category ?? "—"}</p>
-                  {e.description && <p className="text-[10px] text-neutral-700">{e.description}</p>}
-                  {e.paid_by && <p className="text-[10px] text-neutral-700">({e.paid_by})</p>}
-                </div>
-              ))}
-              <div className="flex gap-4 text-sm font-thin text-neutral-400 mt-2">
-                <span>Total: {totalExpenses.toFixed(2)} <span className="text-[10px] text-neutral-600">{trip.currency}</span></span>
-                {trip.budget != null && (
-                  <span className={totalExpenses > trip.budget ? "text-red-700" : "text-green-700"}>
-                    {((totalExpenses / trip.budget) * 100).toFixed(0)}% of budget
-                  </span>
-                )}
-              </div>
             </div>
           </section>
         )}

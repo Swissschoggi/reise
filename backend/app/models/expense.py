@@ -26,3 +26,10 @@ class Expense(UUIDMixin, TimestampMixin, Base):
         UUID(as_uuid=True), ForeignKey("trips.id", ondelete="SET NULL"), nullable=True
     )
     trip: Mapped["Trip | None"] = relationship("Trip", back_populates="expenses")
+
+    shares: Mapped[list["ExpenseShare"]] = relationship(
+        "ExpenseShare", back_populates="expense", cascade="all, delete-orphan"
+    )
+    payments: Mapped[list["ExpensePayment"]] = relationship(
+        "ExpensePayment", back_populates="expense", cascade="all, delete-orphan"
+    )

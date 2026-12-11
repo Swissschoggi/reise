@@ -65,6 +65,44 @@ export interface ExpenseRead {
   place_id: string;
   trip_id: string | null;
   created_at: string;
+  shares?: ExpenseSplit[];
+  payments?: ExpenseSplit[];
+}
+
+export interface ExpenseSplit {
+  id: string;
+  participant_id: string;
+  amount: number;
+}
+
+export interface TripParticipant {
+  id: string;
+  trip_id: string;
+  name: string;
+  created_at: string;
+}
+
+export interface ParticipantBalance {
+  participant_id: string;
+  name: string;
+  paid: number;
+  owed: number;
+  balance: number;
+}
+
+export interface Settlement {
+  from_participant_id: string;
+  from_name: string;
+  to_participant_id: string;
+  to_name: string;
+  amount: number;
+}
+
+export interface CostSummary {
+  currency: string;
+  total: number;
+  participants: ParticipantBalance[];
+  settlements: Settlement[];
 }
 
 export interface JournalEntry {
