@@ -34,3 +34,4 @@ class Trip(UUIDMixin, TimestampMixin, Base):
     itinerary_items: Mapped[list["ItineraryItem"]] = relationship("ItineraryItem", back_populates="trip", cascade="all, delete-orphan")
     packing_items: Mapped[list["PackingItem"]] = relationship("PackingItem", back_populates="trip", cascade="all, delete-orphan")
     todos: Mapped[list["TripTodo"]] = relationship("TripTodo", back_populates="trip", cascade="all, delete-orphan")
+    bookings: Mapped[list["Booking"]] = relationship("Booking", back_populates="trip", cascade="all, delete-orphan")

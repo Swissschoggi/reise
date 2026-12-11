@@ -4,6 +4,7 @@ from app.api.v1 import (
     accommodation,
     activities,
     auth,
+    bookings,
     bucket_list,
     companions,
     costs,
@@ -30,6 +31,7 @@ router.include_router(geocode.router, tags=["geocode"])
 router.include_router(users.router, prefix="/users", tags=["users"])
 router.include_router(places.router, prefix="/places", tags=["places"])
 router.include_router(trips.router, prefix="/trips", tags=["trips"])
+router.include_router(bookings.router, prefix="/bookings", tags=["bookings"])
 router.include_router(activities.router, prefix="/activities", tags=["activities"])
 router.include_router(journal.router, prefix="/journal", tags=["journal"])
 router.include_router(expenses.router, prefix="/expenses", tags=["expenses"])

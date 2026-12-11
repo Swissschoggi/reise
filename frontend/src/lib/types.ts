@@ -303,3 +303,36 @@ export interface TripTodo {
   created_at: string;
   updated_at: string | null;
 }
+
+export interface BookingAttachment {
+  id: string;
+  filename: string;
+  file_key: string;
+  file_size: number | null;
+  mimetype: string | null;
+  created_at: string;
+  updated_at: string | null;
+}
+
+export interface Booking {
+  id: string;
+  trip_id: string;
+  booking_type: string;
+  title: string;
+  status: string;
+  provider: string | null;
+  confirmation_code: string | null;
+  day: string | null;
+  starts_at: string | null;
+  ends_at: string | null;
+  from_location: string | null;
+  to_location: string | null;
+  location: string | null;
+  price: number | null;
+  currency: string;
+  travellers: number;
+  notes: string | null;
+  attachments: BookingAttachment[];
+  created_at: string;
+  updated_at: string | null;
+}

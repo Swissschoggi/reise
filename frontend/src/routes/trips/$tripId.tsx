@@ -4,6 +4,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { TripItinerary } from "@/components/trip/TripItinerary";
+import { TripBookings } from "@/components/trip/TripBookings";
 import { TripCosts } from "@/components/trip/TripCosts";
 import { TripPacking } from "@/components/trip/TripPacking";
 import type { TripRead, PlaceRead, PlaceSummary, JournalEntry, ActivityRead, MediaItem, AccommodationRead, GearItemRead } from "@/lib/types";
@@ -219,6 +220,8 @@ export default function TripDetailPage() {
           currency={trip.currency}
           token={token}
         />
+
+        <TripBookings tripId={tripId} currency={trip.currency} token={token} />
 
         <TripPacking tripId={tripId} token={token} />
 
