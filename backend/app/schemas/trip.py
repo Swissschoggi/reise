@@ -40,6 +40,7 @@ class TripRead(TimestampSchema):
     budget: float | None = None
     currency: str = "CHF"
     rating: int | None = None
+    share_token: str | None = None
 
     model_config = ConfigDict(from_attributes=True)
 

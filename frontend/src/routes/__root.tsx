@@ -15,7 +15,7 @@ function RootLayout() {
   const location = useRouterState({ select: (s) => s.location });
   const [showQuickCreate, setShowQuickCreate] = useState(false);
 
-  const isPublic = PUBLIC_PATHS.includes(location.pathname);
+  const isPublic = PUBLIC_PATHS.includes(location.pathname) || location.pathname.startsWith("/share/");
 
   if (!token && !isPublic) {
     return (
@@ -184,4 +184,10 @@ export const mediaRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/media",
   component: lazyRouteComponent(() => import("./media")),
+});
+
+export const shareTokenRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/share/$token",
+  component: lazyRouteComponent(() => import("./share/$token")),
 });

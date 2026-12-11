@@ -74,27 +74,17 @@ async def delete_participant(
     await db.commit()
 
 
-@router.get("/summary", response_model=CostSummary)
-async def cost_summary(
-    trip_id: UUID = Query(...),
-    db: AsyncSession = Depends(get_db),
-    user: User = Depends(get_current_user),
-) -> CostSummary:
-    trip_result = await db.execute(select(Trip).where(Trip.id == trip_id))
-    trip = trip_result.scalar_one_or_none()
-    if not trip:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Trip not found")
-
+async def build_cost_summary(db: AsyncSession, trip: Trip) -> CostSummary:
     participant_result = await db.execute(
         select(TripParticipant)
-        .where(TripParticipant.trip_id == trip_id)
+        .where(TripParticipant.trip_id == trip.id)
         .order_by(TripParticipant.created_at)
     )
     participants = list(participant_result.scalars().all())
 
     expense_result = await db.execute(
         select(Expense)
-        .where(Expense.trip_id == trip_id)
+        .where(Expense.trip_id == trip.id)
         .options(selectinload(Expense.shares), selectinload(Expense.payments))
     )
     expenses = list(expense_result.scalars().all())
@@ -159,3 +149,16 @@ async def cost_summary(
         participants=balances,
         settlements=settlements,
     )
+
+
+@router.get("/summary", response_model=CostSummary)
+async def cost_summary(
+    trip_id: UUID = Query(...),
+    db: AsyncSession = Depends(get_db),
+    user: User = Depends(get_current_user),
+) -> CostSummary:
+    result = await db.execute(select(Trip).where(Trip.id == trip_id))
+    trip = result.scalar_one_or_none()
+    if not trip:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Trip not found")
+    return await build_cost_summary(db, trip)

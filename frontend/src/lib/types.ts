@@ -52,6 +52,7 @@ export interface TripRead {
   budget: number | null;
   currency: string;
   rating: number | null;
+  share_token: string | null;
   created_at: string;
   updated_at: string | null;
 }
@@ -335,4 +336,69 @@ export interface Booking {
   attachments: BookingAttachment[];
   created_at: string;
   updated_at: string | null;
+}
+
+export interface PublicItineraryItem {
+  id: string;
+  day: string | null;
+  title: string;
+  item_type: string;
+  start_time: string | null;
+  notes: string | null;
+  lat: number | null;
+  lng: number | null;
+  place_id: string | null;
+  place_name: string | null;
+}
+
+export interface PublicPacking {
+  id: string;
+  name: string;
+  category: string;
+  quantity: number;
+  is_packed: boolean;
+  assignee: string | null;
+}
+
+export interface PublicBooking {
+  id: string;
+  booking_type: string;
+  title: string;
+  status: string;
+  provider: string | null;
+  day: string | null;
+  starts_at: string | null;
+  ends_at: string | null;
+  from_location: string | null;
+  to_location: string | null;
+  location: string | null;
+  price: number | null;
+  currency: string;
+  travellers: number;
+}
+
+export interface PublicPoint {
+  id: string;
+  name: string;
+  lat: number;
+  lng: number;
+  day: string | null;
+}
+
+export interface PublicTrip {
+  trip: {
+    id: string;
+    title: string;
+    country: string | null;
+    start_date: string | null;
+    end_date: string | null;
+    notes: string | null;
+    currency: string;
+    rating: number | null;
+  };
+  itinerary: PublicItineraryItem[];
+  packing: PublicPacking[];
+  bookings: PublicBooking[];
+  costs: CostSummary;
+  points: PublicPoint[];
 }

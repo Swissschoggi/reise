@@ -17,6 +17,7 @@ from app.api.v1 import (
     media,
     packing,
     places,
+    public,
     search,
     timeline,
     trips,
@@ -27,6 +28,7 @@ from app.api.v1 import (
 
 router = APIRouter(prefix="/v1")
 router.include_router(auth.router, tags=["auth"])
+router.include_router(public.router, prefix="/public", tags=["public"])
 router.include_router(geocode.router, tags=["geocode"])
 router.include_router(users.router, prefix="/users", tags=["users"])
 router.include_router(places.router, prefix="/places", tags=["places"])

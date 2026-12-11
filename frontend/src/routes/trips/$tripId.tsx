@@ -23,6 +23,7 @@ export default function TripDetailPage() {
   const [editCurrency, setEditCurrency] = useState("CHF");
   const [editRating, setEditRating] = useState("");
   const [editCountry, setEditCountry] = useState("");
+  const [copied, setCopied] = useState(false);
 
   const { data: trip } = useQuery<TripRead>({
     queryKey: ["trip", tripId],
@@ -84,6 +85,28 @@ export default function TripDetailPage() {
       navigate({ to: "/trips" });
     },
   });
+
+  const shareTrip = useMutation({
+    mutationFn: () => api.postJson(`/v1/trips/${tripId}/share`, {}, token),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["trip", tripId] }),
+  });
+
+  const unshareTrip = useMutation({
+    mutationFn: () => api.delete(`/v1/trips/${tripId}/share`, token),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["trip", tripId] }),
+  });
+
+  async function copyShareLink() {
+    if (!trip?.share_token) return;
+    const url = `${window.location.origin}/share/${trip.share_token}`;
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      window.prompt("Share link", url);
+    }
+  }
 
   function startEdit() {
     if (!trip) return;
@@ -173,6 +196,19 @@ export default function TripDetailPage() {
             <div className="flex items-start justify-between">
               <h1 className="text-2xl font-thin tracking-[0.05em] text-neutral-100">{trip.title}</h1>
               <div className="flex gap-4">
+                {trip.share_token ? (
+                  <>
+                    <button onClick={copyShareLink}
+                      className="text-[9px] tracking-wider text-neutral-700 hover:text-neutral-500 transition-colors">
+                      {copied ? "COPIED" : "COPY LINK"}
+                    </button>
+                    <button onClick={() => unshareTrip.mutate()}
+                      className="text-[9px] tracking-wider text-neutral-700 hover:text-neutral-500 transition-colors">UNSHARE</button>
+                  </>
+                ) : (
+                  <button onClick={() => shareTrip.mutate()}
+                    className="text-[9px] tracking-wider text-neutral-700 hover:text-neutral-500 transition-colors">SHARE</button>
+                )}
                 <button onClick={startEdit}
                   className="text-[9px] tracking-wider text-neutral-700 hover:text-neutral-500 transition-colors">EDIT</button>
               <button onClick={() => { if (confirm("Delete this trip?")) deleteTrip.mutate(); }}

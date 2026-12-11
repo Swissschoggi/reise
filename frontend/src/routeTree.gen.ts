@@ -1,4 +1,4 @@
-import { rootRoute, indexRoute, loginRoute, registerRoute, mapRoute, placesIndexRoute, placeIdRoute, tripsIndexRoute, tripIdRoute, journalRoute, expensesRoute, importRoute, timelineRoute, mediaRoute } from "./routes/__root";
+import { rootRoute, indexRoute, loginRoute, registerRoute, mapRoute, placesIndexRoute, placeIdRoute, tripsIndexRoute, tripIdRoute, journalRoute, expensesRoute, importRoute, timelineRoute, mediaRoute, shareTokenRoute } from "./routes/__root";
 
 export const routeTree = rootRoute.addChildren([
   indexRoute,
@@ -14,4 +14,5 @@ export const routeTree = rootRoute.addChildren([
   importRoute,
   timelineRoute,
   mediaRoute,
+  shareTokenRoute,
 ]);

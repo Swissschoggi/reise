@@ -18,6 +18,7 @@ class Trip(UUIDMixin, TimestampMixin, Base):
     currency: Mapped[str] = mapped_column(String(3), default="CHF")
     rating: Mapped[int | None] = mapped_column(Integer, nullable=True)
     country: Mapped[str | None] = mapped_column(String(128), nullable=True, index=True)
+    share_token: Mapped[str | None] = mapped_column(String(64), unique=True, index=True, nullable=True)
 
     place_id: Mapped[str | None] = mapped_column(
         UUID(as_uuid=True), ForeignKey("places.id", ondelete="SET NULL"), nullable=True
