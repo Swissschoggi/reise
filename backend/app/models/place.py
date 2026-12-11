@@ -42,5 +42,5 @@ class Place(UUIDMixin, TimestampMixin, Base):
         "Place", back_populates="parent", cascade="all, delete-orphan", lazy="selectin"
     )
 
-    trips: Mapped[list["Trip"]] = relationship("Trip", back_populates="place", cascade="all, delete-orphan")
+    trips: Mapped[list["Trip"]] = relationship("Trip", back_populates="place")
     companions: Mapped[list["Companion"]] = relationship("Companion", back_populates="place", cascade="all, delete-orphan")

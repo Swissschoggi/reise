@@ -98,6 +98,7 @@ async def import_surmai(
                 notes=trip_data.get("description") or None,
                 start_date=start,
                 end_date=end,
+                country=place.country,
                 place_id=place.id,
             )
             db.add(trip)

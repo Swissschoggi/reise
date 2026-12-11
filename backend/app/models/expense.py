@@ -17,10 +17,10 @@ class Expense(UUIDMixin, TimestampMixin, Base):
     date: Mapped[date | None] = mapped_column(Date, nullable=True)
     paid_by: Mapped[str | None] = mapped_column(String(128), nullable=True)
 
-    place_id: Mapped[str] = mapped_column(
-        UUID(as_uuid=True), ForeignKey("places.id", ondelete="CASCADE"), nullable=False
+    place_id: Mapped[str | None] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("places.id", ondelete="SET NULL"), nullable=True
     )
-    place: Mapped["Place"] = relationship("Place")
+    place: Mapped["Place | None"] = relationship("Place")
 
     trip_id: Mapped[str | None] = mapped_column(
         UUID(as_uuid=True), ForeignKey("trips.id", ondelete="SET NULL"), nullable=True

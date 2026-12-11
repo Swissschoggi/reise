@@ -11,7 +11,8 @@ class TripCreate(BaseModel):
     notes: str | None = None
     start_date: date | None = None
     end_date: date | None = None
-    place_id: UUID
+    country: str | None = None
+    place_id: UUID | None = None
     budget: float | None = None
     currency: str = "CHF"
     rating: int | None = Field(None, ge=1, le=5)
@@ -22,6 +23,7 @@ class TripUpdate(BaseModel):
     notes: str | None = None
     start_date: date | None = None
     end_date: date | None = None
+    country: str | None = None
     budget: float | None = None
     currency: str | None = None
     rating: int | None = Field(None, ge=1, le=5)
@@ -33,7 +35,8 @@ class TripRead(TimestampSchema):
     notes: str | None = None
     start_date: date | None = None
     end_date: date | None = None
-    place_id: UUID
+    country: str | None = None
+    place_id: UUID | None = None
     budget: float | None = None
     currency: str = "CHF"
     rating: int | None = None
@@ -46,6 +49,7 @@ class TripSummary(BaseModel):
     title: str
     start_date: date | None = None
     end_date: date | None = None
-    place_id: UUID
+    country: str | None = None
+    place_id: UUID | None = None
 
     model_config = ConfigDict(from_attributes=True)

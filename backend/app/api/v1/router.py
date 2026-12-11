@@ -14,6 +14,7 @@ from app.api.v1 import (
     itinerary,
     journal,
     media,
+    packing,
     places,
     search,
     timeline,
@@ -38,6 +39,8 @@ router.include_router(weather.router, prefix="/weather", tags=["weather"])
 router.include_router(gear.router, prefix="/gear", tags=["gear"])
 router.include_router(timeline.router, prefix="/timeline", tags=["timeline"])
 router.include_router(itinerary.router, prefix="/itinerary", tags=["itinerary"])
+router.include_router(packing.packing_router, prefix="/packing", tags=["packing"])
+router.include_router(packing.todos_router, prefix="/todos", tags=["todos"])
 router.include_router(media.router, prefix="/media", tags=["media"])
 router.include_router(companions.router, prefix="/companions", tags=["companions"])
 router.include_router(search.router, prefix="/search", tags=["search"])

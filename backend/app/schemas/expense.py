@@ -26,7 +26,7 @@ class ExpenseCreate(BaseModel):
     description: str | None = None
     expense_date: date | None = Field(None, alias="date")
     paid_by: str | None = None
-    place_id: UUID
+    place_id: UUID | None = None
     trip_id: UUID | None = None
     shares: list[SplitEntry] = []
     payments: list[SplitEntry] = []
@@ -55,7 +55,7 @@ class ExpenseRead(TimestampSchema):
     description: str | None = None
     expense_date: date | None = Field(None, alias="date")
     paid_by: str | None = None
-    place_id: UUID
+    place_id: UUID | None = None
     trip_id: UUID | None = None
     shares: list[ExpenseSplitRead] = []
     payments: list[ExpenseSplitRead] = []

@@ -78,6 +78,8 @@ async def get_timeline(
         .order_by(Expense.created_at.desc())
     )
     for exp in result.scalars().all():
+        if not exp.place_id:
+            continue
         title = exp.description or f"{exp.category or 'expense'}"
         subtitle = f"{exp.amount} {exp.currency}"
         if exp.category:

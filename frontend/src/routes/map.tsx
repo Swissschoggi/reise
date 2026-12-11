@@ -8,8 +8,11 @@ import { CollapsibleSection, Empty, EntryCard } from "@/components/ui/InlineForm
 
 function PlaceDetail({ place, token, onClose }: { place: PlaceRead; token: string; onClose: () => void }) {
   const { data: trips } = useQuery<TripSummary[]>({
-    queryKey: ["trips", place.id],
-    queryFn: () => api.getJson(`/v1/trips?place_id=${place.id}`, token),
+    queryKey: ["trips", place.id, place.country],
+    queryFn: () => api.getJson(
+      place.country ? `/v1/trips?country=${encodeURIComponent(place.country)}` : `/v1/trips?place_id=${place.id}`,
+      token,
+    ),
   });
 
   const { data: journalEntries } = useQuery<JournalEntry[]>({

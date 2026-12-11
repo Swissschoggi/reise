@@ -5,6 +5,7 @@ import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { TripItinerary } from "@/components/trip/TripItinerary";
 import { TripCosts } from "@/components/trip/TripCosts";
+import { TripPacking } from "@/components/trip/TripPacking";
 import type { TripRead, PlaceRead, PlaceSummary, JournalEntry, ActivityRead, MediaItem, AccommodationRead, GearItemRead } from "@/lib/types";
 
 export default function TripDetailPage() {
@@ -20,6 +21,7 @@ export default function TripDetailPage() {
   const [editBudget, setEditBudget] = useState("");
   const [editCurrency, setEditCurrency] = useState("CHF");
   const [editRating, setEditRating] = useState("");
+  const [editCountry, setEditCountry] = useState("");
 
   const { data: trip } = useQuery<TripRead>({
     queryKey: ["trip", tripId],
@@ -86,6 +88,7 @@ export default function TripDetailPage() {
     if (!trip) return;
     setEditTitle(trip.title); setEditNotes(trip.notes ?? ""); setEditStart(trip.start_date ?? ""); setEditEnd(trip.end_date ?? "");
     setEditBudget(trip.budget?.toString() ?? ""); setEditCurrency(trip.currency); setEditRating(trip.rating?.toString() ?? "");
+    setEditCountry(trip.country ?? "");
     setEditing(true);
   }
 
@@ -93,6 +96,7 @@ export default function TripDetailPage() {
     e.preventDefault();
     updateTrip.mutate({
       title: editTitle, notes: editNotes || null, start_date: editStart || null, end_date: editEnd || null,
+      country: editCountry || null,
       budget: editBudget ? parseFloat(editBudget) : null, currency: editCurrency,
       rating: editRating ? parseInt(editRating) : null,
     });
@@ -113,6 +117,12 @@ export default function TripDetailPage() {
               <p className="mb-1 text-[10px] tracking-[0.2em] text-neutral-700">TITLE</p>
               <input type="text" value={editTitle} onChange={(e) => setEditTitle(e.target.value)}
                 className="w-full border-b border-neutral-800 bg-transparent px-0 pb-2 text-lg font-light text-neutral-100 focus:border-neutral-600 focus:outline-none" required />
+            </div>
+            <div>
+              <p className="mb-1 text-[10px] tracking-[0.2em] text-neutral-700">COUNTRY</p>
+              <input type="text" value={editCountry} onChange={(e) => setEditCountry(e.target.value)}
+                placeholder="e.g. Indonesia"
+                className="w-full border-b border-neutral-800 bg-transparent px-0 pb-2 text-sm text-neutral-300 placeholder-neutral-700 focus:border-neutral-600 focus:outline-none" />
             </div>
             <div className="grid grid-cols-2 gap-4">
               <div>
@@ -168,6 +178,9 @@ export default function TripDetailPage() {
                 className="text-[9px] tracking-wider text-neutral-700 hover:text-red-800 transition-colors">DELETE</button>
               </div>
             </div>
+            {trip.country && (
+              <p className="mt-1 text-xs tracking-wide text-neutral-500">{trip.country}</p>
+            )}
             {place && (
               <Link to="/places/$placeId" params={{ placeId: place.id }}
                 className="mt-1 block text-xs text-neutral-600 hover:text-neutral-400 transition-colors">
@@ -206,6 +219,8 @@ export default function TripDetailPage() {
           currency={trip.currency}
           token={token}
         />
+
+        <TripPacking tripId={tripId} token={token} />
 
         {media && media.length > 0 && (
           <section>

@@ -203,7 +203,14 @@ export default function PlaceDetailPage() {
     enabled: !!token,
   });
 
-  const { data: trips } = useQuery<TripSummary[]>({ queryKey: ["trips", placeId], queryFn: () => api.getJson(`/v1/trips?place_id=${placeId}`, token), enabled: !!token });
+  const { data: trips } = useQuery<TripSummary[]>({
+    queryKey: ["trips", placeId, place?.country],
+    queryFn: () => api.getJson(
+      place?.country ? `/v1/trips?country=${encodeURIComponent(place.country)}` : `/v1/trips?place_id=${placeId}`,
+      token,
+    ),
+    enabled: !!token && !!place,
+  });
   const { data: journal } = useQuery<JournalEntry[]>({ queryKey: ["journal", placeId], queryFn: () => api.getJson(`/v1/journal?place_id=${placeId}`, token), enabled: !!token });
   const { data: activities } = useQuery<ActivityRead[]>({ queryKey: ["activities", placeId], queryFn: () => api.getJson(`/v1/activities?place_id=${placeId}`, token), enabled: !!token });
   const { data: wildlife } = useQuery<WildlifeSightingRead[]>({ queryKey: ["wildlife", placeId], queryFn: () => api.getJson(`/v1/wildlife?place_id=${placeId}`, token), enabled: !!token });

@@ -37,7 +37,8 @@ export interface TripSummary {
   title: string;
   start_date: string | null;
   end_date: string | null;
-  place_id: string;
+  country: string | null;
+  place_id: string | null;
 }
 
 export interface TripRead {
@@ -46,7 +47,8 @@ export interface TripRead {
   notes: string | null;
   start_date: string | null;
   end_date: string | null;
-  place_id: string;
+  country: string | null;
+  place_id: string | null;
   budget: number | null;
   currency: string;
   rating: number | null;
@@ -62,7 +64,7 @@ export interface ExpenseRead {
   description: string | null;
   date: string | null;
   paid_by: string | null;
-  place_id: string;
+  place_id: string | null;
   trip_id: string | null;
   created_at: string;
   shares?: ExpenseSplit[];
@@ -271,6 +273,33 @@ export interface ItineraryItem {
   lat: number | null;
   lng: number | null;
   position: number;
+  created_at: string;
+  updated_at: string | null;
+}
+
+export interface PackingItem {
+  id: string;
+  trip_id: string;
+  name: string;
+  category: string;
+  quantity: number;
+  is_packed: boolean;
+  assignee: string | null;
+  notes: string | null;
+  position: number;
+  created_at: string;
+  updated_at: string | null;
+}
+
+export interface TripTodo {
+  id: string;
+  trip_id: string;
+  title: string;
+  notes: string | null;
+  due_date: string | null;
+  priority: number;
+  is_done: boolean;
+  assignee: string | null;
   created_at: string;
   updated_at: string | null;
 }

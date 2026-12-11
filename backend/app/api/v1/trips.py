@@ -16,12 +16,15 @@ router = APIRouter()
 @router.get("", response_model=list[TripSummary])
 async def list_trips(
     place_id: UUID | None = Query(None),
+    country: str | None = Query(None),
     db: AsyncSession = Depends(get_db),
     user: User = Depends(get_current_user),
 ) -> list[Trip]:
     query = select(Trip)
     if place_id:
         query = query.where(Trip.place_id == place_id)
+    if country:
+        query = query.where(Trip.country.ilike(country))
     result = await db.execute(query.order_by(Trip.start_date.desc().nulls_last()))
     return list(result.scalars().all())
 

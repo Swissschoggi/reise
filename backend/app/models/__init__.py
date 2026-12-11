@@ -12,6 +12,7 @@ from app.models.user import User
 from app.models.companion import Companion
 from app.models.itinerary import ItineraryItem
 from app.models.cost import ExpensePayment, ExpenseShare, TripParticipant
+from app.models.packing import PackingItem, TripTodo
 
 __all__ = [
     "Base",
@@ -31,4 +32,6 @@ __all__ = [
     "TripParticipant",
     "ExpenseShare",
     "ExpensePayment",
+    "PackingItem",
+    "TripTodo",
 ]

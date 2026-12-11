@@ -20,7 +20,7 @@ function money(value: number, currency: string): string {
 
 interface Props {
   tripId: string;
-  placeId: string;
+  placeId: string | null;
   currency: string;
   token: string | null;
 }
@@ -242,7 +242,7 @@ export function TripCosts({ tripId, placeId, currency, token }: Props) {
 
 interface FormProps {
   tripId: string;
-  placeId: string;
+  placeId: string | null;
   currency: string;
   participants: TripParticipant[];
   token: string | null;

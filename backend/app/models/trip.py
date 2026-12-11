@@ -17,11 +17,12 @@ class Trip(UUIDMixin, TimestampMixin, Base):
     budget: Mapped[float | None] = mapped_column(Numeric(12, 2), nullable=True)
     currency: Mapped[str] = mapped_column(String(3), default="CHF")
     rating: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    country: Mapped[str | None] = mapped_column(String(128), nullable=True, index=True)
 
-    place_id: Mapped[str] = mapped_column(
-        UUID(as_uuid=True), ForeignKey("places.id", ondelete="CASCADE"), nullable=False
+    place_id: Mapped[str | None] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("places.id", ondelete="SET NULL"), nullable=True
     )
-    place: Mapped["Place"] = relationship("Place", back_populates="trips")
+    place: Mapped["Place | None"] = relationship("Place", back_populates="trips")
 
     activities: Mapped[list["Activity"]] = relationship("Activity", back_populates="trip", cascade="all, delete-orphan")
     journal_entries: Mapped[list["JournalEntry"]] = relationship("JournalEntry", back_populates="trip", cascade="all, delete-orphan")
@@ -31,3 +32,5 @@ class Trip(UUIDMixin, TimestampMixin, Base):
     accommodations: Mapped[list["Accommodation"]] = relationship("Accommodation", back_populates="trip", cascade="all, delete-orphan")
     gear_items: Mapped[list["GearItem"]] = relationship("GearItem", back_populates="trip", cascade="all, delete-orphan")
     itinerary_items: Mapped[list["ItineraryItem"]] = relationship("ItineraryItem", back_populates="trip", cascade="all, delete-orphan")
+    packing_items: Mapped[list["PackingItem"]] = relationship("PackingItem", back_populates="trip", cascade="all, delete-orphan")
+    todos: Mapped[list["TripTodo"]] = relationship("TripTodo", back_populates="trip", cascade="all, delete-orphan")
