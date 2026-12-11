@@ -1,0 +1,16 @@
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+**/__pycache__
+**/*.py[cod]
+**/.venv
+**/venv
+frontend/node_modules
+frontend/dist
+**/*.tsbuildinfo
+backend/media
+backend/data
+*.db
+.DS_Store

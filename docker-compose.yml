@@ -6,15 +6,13 @@ services:
       POSTGRES_USER: ${POSTGRES_USER:-reise}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-reise}
       POSTGRES_DB: ${POSTGRES_DB:-reise}
-    ports:
-      - "5432:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U reise"]
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-reise} -d ${POSTGRES_DB:-reise}"]
       interval: 5s
       timeout: 5s
-      retries: 5
+      retries: 10
 
   reise:
     build:
@@ -24,19 +22,33 @@ services:
     depends_on:
       db:
         condition: service_healthy
-    env_file:
-      - .env
     environment:
-      - DATABASE_URL=postgresql+asyncpg://${POSTGRES_USER:-reise}:${POSTGRES_PASSWORD:-reise}@db:5432/${POSTGRES_DB:-reise}
-      - SECRET_KEY=${SECRET_KEY:-change-me-to-a-long-random-string}
-      - CORS_ORIGINS=http://localhost:5173,http://localhost:3000
-      - WEATHERAPI_KEY=${WEATHERAPI_KEY}
-      - AVIATIONSTACK_KEY=${AVIATIONSTACK_KEY}
-      - IMMICH_URL=${IMMICH_URL}
-      - IMMICH_KEY=${IMMICH_KEY}
-      - TAUCHE_API_KEY=${TAUCHE_API_KEY}
+      DATABASE_URL: ${DATABASE_URL:-postgresql+asyncpg://${POSTGRES_USER:-reise}:${POSTGRES_PASSWORD:-reise}@db:5432/${POSTGRES_DB:-reise}}
+      SECRET_KEY: ${SECRET_KEY:-change-me-to-a-long-random-string}
+      DEBUG: ${DEBUG:-false}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5173,http://localhost:3000}
+      WEATHERAPI_KEY: ${WEATHERAPI_KEY:-}
+      AVIATIONSTACK_KEY: ${AVIATIONSTACK_KEY:-}
+      IMMICH_URL: ${IMMICH_URL:-}
+      IMMICH_KEY: ${IMMICH_KEY:-}
+      TAUCHE_API_KEY: ${TAUCHE_API_KEY:-}
     ports:
-      - "8000:8000"
+      - "${APP_PORT:-8000}:8000"
+    volumes:
+      - uploads:/app/static/uploads
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health')",
+        ]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
 
 volumes:
   pgdata:
+  uploads:
