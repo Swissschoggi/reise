@@ -1,5 +1,8 @@
+import { useState } from "react";
 import { createRootRoute, createRoute, Link, Outlet, lazyRouteComponent, useRouterState } from "@tanstack/react-router";
 import { useAuth } from "@/lib/auth";
+import { QuickCreate } from "@/components/ui/QuickCreate";
+import { SearchBar } from "@/components/ui/SearchBar";
 
 export const rootRoute = createRootRoute({
   component: RootLayout,
@@ -10,6 +13,7 @@ const PUBLIC_PATHS = ["/login", "/register"];
 function RootLayout() {
   const { token, user, logout } = useAuth();
   const location = useRouterState({ select: (s) => s.location });
+  const [showQuickCreate, setShowQuickCreate] = useState(false);
 
   const isPublic = PUBLIC_PATHS.includes(location.pathname);
 
@@ -58,18 +62,31 @@ function RootLayout() {
           REISE
         </Link>
         <nav className="flex items-center gap-6 text-xs tracking-widest text-neutral-500">
+          <Link to="/timeline" className="hover:text-neutral-300 transition-colors" activeProps={{ className: "text-neutral-300" }}>
+            TIMELINE
+          </Link>
+          <Link to="/map" className="hover:text-neutral-300 transition-colors" activeProps={{ className: "text-neutral-300" }}>
+            MAP
+          </Link>
           <Link to="/places" className="hover:text-neutral-300 transition-colors" activeProps={{ className: "text-neutral-300" }}>
             PLACES
           </Link>
           <Link to="/trips" className="hover:text-neutral-300 transition-colors" activeProps={{ className: "text-neutral-300" }}>
             TRIPS
           </Link>
-          <Link to="/expenses" className="hover:text-neutral-300 transition-colors" activeProps={{ className: "text-neutral-300" }}>
-            EXPENSES
-          </Link>
           <Link to="/journal" className="hover:text-neutral-300 transition-colors" activeProps={{ className: "text-neutral-300" }}>
             JOURNAL
           </Link>
+          <Link to="/expenses" className="hover:text-neutral-300 transition-colors" activeProps={{ className: "text-neutral-300" }}>
+            EXPENSES
+          </Link>
+          <Link to="/import" className="hover:text-neutral-300 transition-colors" activeProps={{ className: "text-neutral-300" }}>
+            IMPORT
+          </Link>
+          <Link to="/media" className="hover:text-neutral-300 transition-colors" activeProps={{ className: "text-neutral-300" }}>
+            MEDIA
+          </Link>
+          <SearchBar />
           <button onClick={logout} className="hover:text-neutral-300 transition-colors">
             {user?.username?.toUpperCase() ?? "EXIT"}
           </button>
@@ -78,6 +95,15 @@ function RootLayout() {
       <main className="flex-1 overflow-hidden">
         <Outlet />
       </main>
+
+      <button
+        onClick={() => setShowQuickCreate(true)}
+        className="fixed bottom-6 right-6 z-40 flex h-12 w-12 items-center justify-center rounded-full border border-neutral-700 bg-neutral-900 text-lg text-neutral-400 shadow-lg hover:border-neutral-500 hover:text-neutral-200 transition-all"
+      >
+        +
+      </button>
+
+      {showQuickCreate && <QuickCreate onClose={() => setShowQuickCreate(false)} />}
     </div>
   );
 }
@@ -98,6 +124,12 @@ export const registerRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/register",
   component: lazyRouteComponent(() => import("./register")),
+});
+
+export const mapRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/map",
+  component: lazyRouteComponent(() => import("./map")),
 });
 
 export const placesIndexRoute = createRoute({
@@ -134,4 +166,22 @@ export const expensesRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/expenses",
   component: lazyRouteComponent(() => import("./expenses/index")),
+});
+
+export const importRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/import",
+  component: lazyRouteComponent(() => import("./import/index")),
+});
+
+export const timelineRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/timeline",
+  component: lazyRouteComponent(() => import("./timeline/index")),
+});
+
+export const mediaRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/media",
+  component: lazyRouteComponent(() => import("./media")),
 });

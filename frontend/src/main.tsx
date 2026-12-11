@@ -5,6 +5,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { AuthProvider } from "@/lib/auth";
 
 import { routeTree } from "./routeTree.gen";
+import "maplibre-gl/dist/maplibre-gl.css";
 import "./index.css";
 
 const router = createRouter({ routeTree });

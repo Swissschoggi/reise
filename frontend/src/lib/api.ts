@@ -22,19 +22,21 @@ class ApiClient {
   }
 
   async post<T>(path: string, body: T, token?: string | null, init?: RequestInit): Promise<Response> {
+    const isForm = body instanceof FormData;
     return fetch(this.url(path), {
       method: "POST",
-      headers: { "Content-Type": "application/json", ...this.headers(token) },
-      body: JSON.stringify(body),
+      headers: isForm ? this.headers(token) : { "Content-Type": "application/json", ...this.headers(token) },
+      body: isForm ? (body as unknown as FormData) : JSON.stringify(body),
       ...init,
     });
   }
 
   async patch<T>(path: string, body: T, token?: string | null, init?: RequestInit): Promise<Response> {
+    const isForm = body instanceof FormData;
     return fetch(this.url(path), {
       method: "PATCH",
-      headers: { "Content-Type": "application/json", ...this.headers(token) },
-      body: JSON.stringify(body),
+      headers: isForm ? this.headers(token) : { "Content-Type": "application/json", ...this.headers(token) },
+      body: isForm ? (body as unknown as FormData) : JSON.stringify(body),
       ...init,
     });
   }

@@ -6,6 +6,7 @@ export interface PlaceSummary {
   lng: number;
   country: string | null;
   region: string | null;
+  color: string | null;
 }
 
 export interface PlaceRead {
@@ -21,6 +22,12 @@ export interface PlaceRead {
   is_public: boolean;
   parent_id: string | null;
   children: PlaceRead[] | null;
+  address: string | null;
+  timezone: string | null;
+  website: string | null;
+  phone: string | null;
+  tags: string[] | null;
+  color: string | null;
   created_at: string;
   updated_at: string | null;
 }
@@ -30,6 +37,7 @@ export interface TripSummary {
   title: string;
   start_date: string | null;
   end_date: string | null;
+  place_id: string;
 }
 
 export interface TripRead {
@@ -39,8 +47,24 @@ export interface TripRead {
   start_date: string | null;
   end_date: string | null;
   place_id: string;
+  budget: number | null;
+  currency: string;
+  rating: number | null;
   created_at: string;
   updated_at: string | null;
+}
+
+export interface ExpenseRead {
+  id: string;
+  amount: number;
+  currency: string;
+  category: string | null;
+  description: string | null;
+  date: string | null;
+  paid_by: string | null;
+  place_id: string;
+  trip_id: string | null;
+  created_at: string;
 }
 
 export interface JournalEntry {
@@ -48,6 +72,7 @@ export interface JournalEntry {
   title: string;
   content: string;
   date: string | null;
+  mood: string | null;
   place_id: string;
   trip_id: string | null;
   created_at: string;
@@ -62,7 +87,136 @@ export interface ActivityRead {
   distance_km: number | null;
   elevation_gain: number | null;
   notes: string | null;
+  start_time: string | null;
+  end_time: string | null;
+  calories: number | null;
   place_id: string;
   trip_id: string | null;
   created_at: string;
+}
+
+export interface WildlifeSightingRead {
+  id: string;
+  species: string;
+  count: number | null;
+  notes: string | null;
+  date: string | null;
+  habitat: string | null;
+  photo_key: string | null;
+  place_id: string;
+  trip_id: string | null;
+}
+
+export interface MediaItem {
+  id: string;
+  media_type: string;
+  filename: string;
+  file_key: string;
+  file_size: number | null;
+  mimetype: string | null;
+  taken_at: string | null;
+  width: number | null;
+  height: number | null;
+  description: string | null;
+  is_favorite: boolean;
+  place_id: string;
+  trip_id: string | null;
+  activity_id: string | null;
+  created_at: string;
+}
+
+export interface WeatherRecordRead {
+  id: string;
+  date: string;
+  temp_high: number | null;
+  temp_low: number | null;
+  condition: string | null;
+  humidity: number | null;
+  wind_speed: number | null;
+  feels_like: number | null;
+  place_id: string;
+}
+
+export interface TimelineItem {
+  type: string;
+  date: string | null;
+  title: string;
+  subtitle: string | null;
+  place_id: string;
+  place_name: string;
+  place_slug: string;
+  data: Record<string, unknown>;
+}
+
+export interface TimelineResponse {
+  items: TimelineItem[];
+}
+
+export interface CompanionRead {
+  id: string;
+  name: string;
+  relation: string | null;
+  contact: string | null;
+  email: string | null;
+  phone: string | null;
+  notes: string | null;
+  place_id: string;
+  created_at: string;
+}
+
+export interface GearItemRead {
+  id: string;
+  name: string;
+  brand: string | null;
+  model: string | null;
+  category: string | null;
+  weight_grams: number | null;
+  price: number | null;
+  purchase_date: string | null;
+  is_packed: boolean;
+  notes: string | null;
+  trip_id: string | null;
+  created_at: string;
+}
+
+export interface AccommodationRead {
+  id: string;
+  name: string;
+  address: string | null;
+  check_in: string | null;
+  check_out: string | null;
+  price: number | null;
+  currency: string;
+  rating: number | null;
+  notes: string | null;
+  booking_url: string | null;
+  booking_ref: string | null;
+  lat: number | null;
+  lng: number | null;
+  place_id: string;
+  trip_id: string | null;
+  created_at: string;
+}
+
+export interface BucketListItemRead {
+  id: string;
+  name: string;
+  reason: string | null;
+  priority: number;
+  is_done: boolean;
+  done_date: string | null;
+  place_id: string;
+  created_at: string;
+}
+
+export interface SearchResult {
+  type: string;
+  id: string;
+  title: string;
+  subtitle: string;
+  url: string;
+}
+
+export interface SearchResponse {
+  results: SearchResult[];
 }
