@@ -110,6 +110,12 @@ export function TripItinerary({ tripId, startDate, endDate, places, token }: Pro
     onSettled: invalidate,
   });
 
+  const autoSort = useMutation({
+    mutationFn: (day: string) =>
+      api.postJson("/v1/itinerary/auto-sort", { trip_id: tripId, day: day || null }, token),
+    onSettled: invalidate,
+  });
+
   function move(itemId: string, toDay: string, beforeId?: string | null) {
     const source = items.find((i) => i.id === itemId);
     if (!source) return;
@@ -172,12 +178,24 @@ export function TripItinerary({ tripId, startDate, endDate, places, token }: Pro
             >
               <div className="flex items-center justify-between border-b border-neutral-900 px-4 py-2">
                 <p className="text-[10px] tracking-[0.2em] text-neutral-500 uppercase">{label}</p>
-                <button
-                  onClick={() => setAddingDay(addingDay === key ? null : key)}
-                  className="text-[10px] tracking-wider text-neutral-700 hover:text-neutral-400 transition-colors"
-                >
-                  {addingDay === key ? "CANCEL" : "+ ADD"}
-                </button>
+                <div className="flex items-center gap-3">
+                  {list.length > 1 && (
+                    <button
+                      onClick={() => autoSort.mutate(key)}
+                      disabled={autoSort.isPending}
+                      title="Sort this day by shortest route"
+                      className="text-[10px] tracking-wider text-neutral-700 hover:text-neutral-400 disabled:opacity-40 transition-colors"
+                    >
+                      SORT
+                    </button>
+                  )}
+                  <button
+                    onClick={() => setAddingDay(addingDay === key ? null : key)}
+                    className="text-[10px] tracking-wider text-neutral-700 hover:text-neutral-400 transition-colors"
+                  >
+                    {addingDay === key ? "CANCEL" : "+ ADD"}
+                  </button>
+                </div>
               </div>
 
               {addingDay === key && (

@@ -40,6 +40,11 @@ class ItineraryReorder(BaseModel):
     items: list[ItineraryReorderEntry]
 
 
+class ItineraryAutoSort(BaseModel):
+    trip_id: UUID
+    day: date | None = None
+
+
 class ItineraryItemRead(TimestampSchema):
     id: UUID
     trip_id: UUID
