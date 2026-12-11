@@ -3,7 +3,8 @@ import { useParams, Link, useNavigate } from "@tanstack/react-router";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
-import type { TripRead, PlaceRead, JournalEntry, ActivityRead, ExpenseRead, MediaItem, AccommodationRead, GearItemRead } from "@/lib/types";
+import { TripItinerary } from "@/components/trip/TripItinerary";
+import type { TripRead, PlaceRead, PlaceSummary, JournalEntry, ActivityRead, ExpenseRead, MediaItem, AccommodationRead, GearItemRead } from "@/lib/types";
 
 export default function TripDetailPage() {
   const { token } = useAuth();
@@ -29,6 +30,12 @@ export default function TripDetailPage() {
     queryKey: ["place", trip?.place_id],
     queryFn: () => api.getJson(`/v1/places/${trip!.place_id}`, token),
     enabled: !!token && !!trip?.place_id,
+  });
+
+  const { data: places } = useQuery<PlaceSummary[]>({
+    queryKey: ["places"],
+    queryFn: () => api.getJson("/v1/places", token),
+    enabled: !!token,
   });
 
   const { data: journal } = useQuery<JournalEntry[]>({
@@ -192,6 +199,14 @@ export default function TripDetailPage() {
       </div>
 
       <div className="space-y-10">
+        <TripItinerary
+          tripId={tripId}
+          startDate={trip.start_date}
+          endDate={trip.end_date}
+          places={Array.isArray(places) ? places : []}
+          token={token}
+        />
+
         {media && media.length > 0 && (
           <section>
             <h2 className="mb-4 text-xs tracking-[0.2em] text-neutral-600">PHOTOS</h2>

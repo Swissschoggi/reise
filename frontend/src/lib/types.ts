@@ -220,3 +220,19 @@ export interface SearchResult {
 export interface SearchResponse {
   results: SearchResult[];
 }
+
+export interface ItineraryItem {
+  id: string;
+  trip_id: string;
+  day: string | null;
+  title: string;
+  item_type: string;
+  place_id: string | null;
+  start_time: string | null;
+  notes: string | null;
+  lat: number | null;
+  lng: number | null;
+  position: number;
+  created_at: string;
+  updated_at: string | null;
+}

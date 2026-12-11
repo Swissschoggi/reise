@@ -10,6 +10,7 @@ from app.api.v1 import (
     gear,
     geocode,
     imports,
+    itinerary,
     journal,
     media,
     places,
@@ -34,6 +35,7 @@ router.include_router(wildlife.router, prefix="/wildlife", tags=["wildlife"])
 router.include_router(weather.router, prefix="/weather", tags=["weather"])
 router.include_router(gear.router, prefix="/gear", tags=["gear"])
 router.include_router(timeline.router, prefix="/timeline", tags=["timeline"])
+router.include_router(itinerary.router, prefix="/itinerary", tags=["itinerary"])
 router.include_router(media.router, prefix="/media", tags=["media"])
 router.include_router(companions.router, prefix="/companions", tags=["companions"])
 router.include_router(search.router, prefix="/search", tags=["search"])
