@@ -33,10 +33,10 @@ services:
       IMMICH_URL: ${IMMICH_URL:-}
       IMMICH_KEY: ${IMMICH_KEY:-}
       TAUCHE_API_KEY: ${TAUCHE_API_KEY:-}
-    ports:
-      - "${APP_PORT:-8000}:${PORT:-8000}"
     volumes:
       - uploads:/app/static/uploads
+    expose:
+      - "${PORT:-8000}"
     healthcheck:
       test:
         [

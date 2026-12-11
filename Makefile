@@ -1,28 +1,30 @@
-.PHONY: up down build logs migrate shell-app shell-db
+COMPOSE=docker compose -f docker-compose.yml -f docker-compose.dev.yml
+
+.PHONY: up down build logs migrate shell-app shell-db migrations test-backend
 
 up:
-	docker compose up -d
+	$(COMPOSE) up -d
 
 down:
-	docker compose down
+	$(COMPOSE) down
 
 build:
-	docker compose build
+	$(COMPOSE) build
 
 logs:
-	docker compose logs -f
+	$(COMPOSE) logs -f
 
 migrate:
-	docker compose exec reise alembic upgrade head
+	$(COMPOSE) exec reise alembic upgrade head
 
 shell-app:
-	docker compose exec reise bash
+	$(COMPOSE) exec reise bash
 
 shell-db:
-	docker compose exec db psql -U reise -d reise
+	$(COMPOSE) exec db psql -U reise -d reise
 
 migrations:
-	docker compose exec reise alembic revision --autogenerate -m "$(m)"
+	$(COMPOSE) exec reise alembic revision --autogenerate -m "$(m)"
 
 test-backend:
-	docker compose exec reise pytest
+	$(COMPOSE) exec reise pytest
