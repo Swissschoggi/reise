@@ -12,7 +12,7 @@ class Point(BaseModel):
 
 class PlaceCreate(BaseModel):
     name: str
-    slug: str
+    slug: str | None = None
     description: str | None = None
     lat: float
     lng: float

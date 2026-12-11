@@ -1,3 +1,5 @@
+import re
+import uuid
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status
@@ -13,6 +15,18 @@ from app.models.user import User
 from app.schemas.place import PlaceCreate, PlaceRead, PlaceSummary, PlaceUpdate
 
 router = APIRouter()
+
+
+def _slugify(value: str) -> str:
+    slug = re.sub(r"[^a-z0-9]+", "-", value.lower()).strip("-")
+    return slug or "place"
+
+
+async def _unique_slug(db: AsyncSession, slug: str) -> str:
+    result = await db.execute(select(Place.id).where(Place.slug == slug))
+    if result.scalar_one_or_none() is None:
+        return slug
+    return f"{slug}-{uuid.uuid4().hex[:6]}"
 
 
 @router.get("", response_model=list[PlaceSummary])
@@ -65,9 +79,10 @@ async def create_place(
     user: User = Depends(get_current_user),
 ) -> Place:
     location = ST_MakePoint(body.lng, body.lat)
+    slug = await _unique_slug(db, _slugify(body.slug or body.name))
     place = Place(
         name=body.name,
-        slug=body.slug,
+        slug=slug,
         description=body.description,
         lat=body.lat,
         lng=body.lng,
@@ -77,6 +92,10 @@ async def create_place(
         region=body.region,
         parent_id=body.parent_id,
         address=body.address,
+        timezone=body.timezone,
+        website=body.website,
+        phone=body.phone,
+        tags=body.tags,
         color=body.color,
     )
     db.add(place)

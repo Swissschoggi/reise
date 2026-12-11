@@ -1,3 +1,5 @@
+from datetime import date
+
 from fastapi import APIRouter, Depends
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -136,7 +138,7 @@ async def get_timeline(
             data={"species": s.species, "count": s.count, "notes": s.notes, "id": str(s.id)},
         ))
 
-    # Sort all items by date descending (nulls last), then created_at desc
-    items.sort(key=lambda x: (x.date or ""), reverse=True)
+    # Sort all items by date descending (nulls last)
+    items.sort(key=lambda x: x.date or date.min, reverse=True)
 
     return TimelineResponse(items=items)
