@@ -1,4 +1,6 @@
-from sqlalchemy import Float, ForeignKey, Numeric, String, Text
+from datetime import date
+
+from sqlalchemy import Date, Float, ForeignKey, Numeric, String, Text
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -12,6 +14,8 @@ class Expense(UUIDMixin, TimestampMixin, Base):
     currency: Mapped[str] = mapped_column(String(3), default="CHF")
     category: Mapped[str | None] = mapped_column(String(128), nullable=True)
     description: Mapped[str | None] = mapped_column(Text, nullable=True)
+    date: Mapped[date | None] = mapped_column(Date, nullable=True)
+    paid_by: Mapped[str | None] = mapped_column(String(128), nullable=True)
 
     place_id: Mapped[str] = mapped_column(
         UUID(as_uuid=True), ForeignKey("places.id", ondelete="CASCADE"), nullable=False

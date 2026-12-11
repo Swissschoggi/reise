@@ -20,14 +20,28 @@ class PlaceCreate(BaseModel):
     country: str | None = None
     region: str | None = None
     parent_id: UUID | None = None
+    address: str | None = None
+    timezone: str | None = None
+    website: str | None = None
+    phone: str | None = None
+    tags: list[str] | None = None
+    color: str | None = None
 
 
 class PlaceUpdate(BaseModel):
     name: str | None = None
     description: str | None = None
+    lat: float | None = None
+    lng: float | None = None
     elevation: float | None = None
     country: str | None = None
     region: str | None = None
+    address: str | None = None
+    timezone: str | None = None
+    website: str | None = None
+    phone: str | None = None
+    tags: list[str] | None = None
+    color: str | None = None
 
 
 class PlaceRead(TimestampSchema):
@@ -43,6 +57,12 @@ class PlaceRead(TimestampSchema):
     is_public: bool
     parent_id: UUID | None = None
     children: list["PlaceRead"] | None = None
+    address: str | None = None
+    timezone: str | None = None
+    website: str | None = None
+    phone: str | None = None
+    tags: list[str] | None = None
+    color: str | None = None
 
     model_config = ConfigDict(from_attributes=True)
 
@@ -55,5 +75,6 @@ class PlaceSummary(BaseModel):
     lng: float
     country: str | None = None
     region: str | None = None
+    color: str | None = None
 
     model_config = ConfigDict(from_attributes=True)

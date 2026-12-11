@@ -48,7 +48,7 @@ async def create_expense(
     db: AsyncSession = Depends(get_db),
     user: User = Depends(get_current_user),
 ) -> Expense:
-    expense = Expense(**body.model_dump())
+    expense = Expense(**body.model_dump(by_alias=True))
     db.add(expense)
     await db.commit()
     await db.refresh(expense)
@@ -66,7 +66,7 @@ async def update_expense(
     expense = result.scalar_one_or_none()
     if not expense:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Expense not found")
-    for key, value in body.model_dump(exclude_unset=True).items():
+    for key, value in body.model_dump(exclude_unset=True, by_alias=True).items():
         setattr(expense, key, value)
     await db.commit()
     await db.refresh(expense)

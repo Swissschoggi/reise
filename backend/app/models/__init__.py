@@ -9,6 +9,7 @@ from app.models.weather import WeatherRecord
 from app.models.expense import Expense
 from app.models.gear import GearItem
 from app.models.user import User
+from app.models.companion import Companion
 
 __all__ = [
     "Base",
@@ -23,4 +24,5 @@ __all__ = [
     "Expense",
     "GearItem",
     "User",
+    "Companion",
 ]

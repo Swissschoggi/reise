@@ -13,6 +13,7 @@ class JournalEntry(UUIDMixin, TimestampMixin, Base):
     title: Mapped[str] = mapped_column(String(256), nullable=False)
     content: Mapped[str] = mapped_column(Text, nullable=False)
     date: Mapped[date | None] = mapped_column(Date, nullable=True)
+    mood: Mapped[str | None] = mapped_column(String(64), nullable=True)
 
     place_id: Mapped[str] = mapped_column(
         UUID(as_uuid=True), ForeignKey("places.id", ondelete="CASCADE"), nullable=False

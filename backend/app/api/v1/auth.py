@@ -33,7 +33,9 @@ async def register(body: UserCreate, db: AsyncSession = Depends(get_db)) -> User
 @router.post("/auth/login", response_model=TokenResponse)
 async def login(body: UserLogin, db: AsyncSession = Depends(get_db)) -> dict:
     result = await db.execute(
-        select(User).where(User.username == body.username)
+        select(User).where(
+            (User.username == body.username) | (User.email == body.username)
+        )
     )
     user = result.scalar_one_or_none()
     if not user or not verify_password(body.password, user.hashed_password):

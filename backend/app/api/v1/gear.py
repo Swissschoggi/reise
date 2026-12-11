@@ -15,10 +15,15 @@ router = APIRouter()
 
 @router.get("", response_model=list[GearItemRead])
 async def list_gear(
+    trip_id: UUID | None = None,
     db: AsyncSession = Depends(get_db),
     user: User = Depends(get_current_user),
 ) -> list[GearItem]:
-    result = await db.execute(select(GearItem).order_by(GearItem.name))
+    stmt = select(GearItem)
+    if trip_id:
+        stmt = stmt.where(GearItem.trip_id == trip_id)
+    stmt = stmt.order_by(GearItem.name)
+    result = await db.execute(stmt)
     return list(result.scalars().all())
 
 

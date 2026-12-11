@@ -20,6 +20,11 @@ class Settings(BaseSettings):
 
     cors_origins: str = "http://localhost:5173"
     debug: bool = True
+    weatherapi_key: str = ""
+    aviationstack_key: str = ""
+    immich_url: str = ""
+    immich_key: str = ""
+    tauche_api_key: str = ""
 
     model_config = {"env_file": ".env", "extra": "allow"}
 

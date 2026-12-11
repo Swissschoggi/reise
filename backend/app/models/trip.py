@@ -1,6 +1,6 @@
 from datetime import date
 
-from sqlalchemy import Date, ForeignKey, String, Text
+from sqlalchemy import Date, ForeignKey, Integer, Numeric, String, Text
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -14,6 +14,9 @@ class Trip(UUIDMixin, TimestampMixin, Base):
     notes: Mapped[str | None] = mapped_column(Text, nullable=True)
     start_date: Mapped[date | None] = mapped_column(Date, nullable=True)
     end_date: Mapped[date | None] = mapped_column(Date, nullable=True)
+    budget: Mapped[float | None] = mapped_column(Numeric(12, 2), nullable=True)
+    currency: Mapped[str] = mapped_column(String(3), default="CHF")
+    rating: Mapped[int | None] = mapped_column(Integer, nullable=True)
 
     place_id: Mapped[str] = mapped_column(
         UUID(as_uuid=True), ForeignKey("places.id", ondelete="CASCADE"), nullable=False
@@ -25,3 +28,5 @@ class Trip(UUIDMixin, TimestampMixin, Base):
     expenses: Mapped[list["Expense"]] = relationship("Expense", back_populates="trip", cascade="all, delete-orphan")
     wildlife_sightings: Mapped[list["WildlifeSighting"]] = relationship("WildlifeSighting", back_populates="trip", cascade="all, delete-orphan")
     media_items: Mapped[list["MediaItem"]] = relationship("MediaItem", back_populates="trip", cascade="all, delete-orphan")
+    accommodations: Mapped[list["Accommodation"]] = relationship("Accommodation", back_populates="trip", cascade="all, delete-orphan")
+    gear_items: Mapped[list["GearItem"]] = relationship("GearItem", back_populates="trip", cascade="all, delete-orphan")

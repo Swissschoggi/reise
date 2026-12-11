@@ -14,6 +14,8 @@ class WildlifeSighting(UUIDMixin, TimestampMixin, Base):
     count: Mapped[int | None] = mapped_column(Integer, nullable=True)
     notes: Mapped[str | None] = mapped_column(Text, nullable=True)
     date: Mapped[date | None] = mapped_column(Date, nullable=True)
+    habitat: Mapped[str | None] = mapped_column(String(128), nullable=True)
+    photo_key: Mapped[str | None] = mapped_column(String(512), nullable=True)
 
     place_id: Mapped[str] = mapped_column(
         UUID(as_uuid=True), ForeignKey("places.id", ondelete="CASCADE"), nullable=False

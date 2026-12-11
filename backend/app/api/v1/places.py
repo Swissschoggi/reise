@@ -69,11 +69,15 @@ async def create_place(
         name=body.name,
         slug=body.slug,
         description=body.description,
+        lat=body.lat,
+        lng=body.lng,
         location=location,
         elevation=body.elevation,
         country=body.country,
         region=body.region,
         parent_id=body.parent_id,
+        address=body.address,
+        color=body.color,
     )
     db.add(place)
     await db.commit()
@@ -94,6 +98,10 @@ async def update_place(
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Place not found")
 
     update_data = body.model_dump(exclude_unset=True)
+    if "lat" in update_data or "lng" in update_data:
+        lat = update_data.get("lat", place.lat)
+        lng = update_data.get("lng", place.lng)
+        update_data["location"] = ST_MakePoint(lng, lat)
     for key, value in update_data.items():
         setattr(place, key, value)
 

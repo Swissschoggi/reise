@@ -9,8 +9,25 @@ from app.core.database import get_db
 from app.models.user import User
 from app.models.weather import WeatherRecord
 from app.schemas.weather import WeatherRecordCreate, WeatherRecordRead, WeatherRecordUpdate
+from app.utils.weather_api import fetch_weather, fetch_current_weather
 
 router = APIRouter()
+
+
+@router.get("/fetch")
+async def fetch_weather_data(
+    lat: float = Query(),
+    lng: float = Query(),
+    date: str | None = Query(None),
+    user: User = Depends(get_current_user),
+) -> dict:
+    if date:
+        result = await fetch_weather(lat, lng, date)
+    else:
+        result = await fetch_current_weather(lat, lng)
+    if result:
+        return result
+    return {"temp_high": None, "temp_low": None, "condition": None, "data": None}
 
 
 @router.get("", response_model=list[WeatherRecordRead])

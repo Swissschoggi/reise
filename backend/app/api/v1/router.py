@@ -1,9 +1,29 @@
 from fastapi import APIRouter
 
-from app.api.v1 import auth, places, trips, activities, journal, expenses, wildlife, weather, gear, users
+from app.api.v1 import (
+    accommodation,
+    activities,
+    auth,
+    bucket_list,
+    companions,
+    expenses,
+    gear,
+    geocode,
+    imports,
+    journal,
+    media,
+    places,
+    search,
+    timeline,
+    trips,
+    users,
+    weather,
+    wildlife,
+)
 
 router = APIRouter(prefix="/v1")
 router.include_router(auth.router, tags=["auth"])
+router.include_router(geocode.router, tags=["geocode"])
 router.include_router(users.router, prefix="/users", tags=["users"])
 router.include_router(places.router, prefix="/places", tags=["places"])
 router.include_router(trips.router, prefix="/trips", tags=["trips"])
@@ -13,3 +33,10 @@ router.include_router(expenses.router, prefix="/expenses", tags=["expenses"])
 router.include_router(wildlife.router, prefix="/wildlife", tags=["wildlife"])
 router.include_router(weather.router, prefix="/weather", tags=["weather"])
 router.include_router(gear.router, prefix="/gear", tags=["gear"])
+router.include_router(timeline.router, prefix="/timeline", tags=["timeline"])
+router.include_router(media.router, prefix="/media", tags=["media"])
+router.include_router(companions.router, prefix="/companions", tags=["companions"])
+router.include_router(search.router, prefix="/search", tags=["search"])
+router.include_router(imports.router, prefix="/import", tags=["import"])
+router.include_router(accommodation.router, prefix="/accommodations", tags=["accommodations"])
+router.include_router(bucket_list.router, prefix="/bucket-list", tags=["bucket-list"])

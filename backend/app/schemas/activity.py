@@ -1,4 +1,4 @@
-from datetime import date
+from datetime import date, time
 from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field
@@ -15,6 +15,9 @@ class ActivityCreate(BaseModel):
     elevation_gain: float | None = None
     notes: str | None = None
     stats: dict | None = None
+    start_time: time | None = None
+    end_time: time | None = None
+    calories: int | None = None
     place_id: UUID
     trip_id: UUID | None = None
 
@@ -30,6 +33,9 @@ class ActivityUpdate(BaseModel):
     elevation_gain: float | None = None
     notes: str | None = None
     stats: dict | None = None
+    start_time: time | None = None
+    end_time: time | None = None
+    calories: int | None = None
 
     model_config = ConfigDict(populate_by_name=True)
 
@@ -44,6 +50,9 @@ class ActivityRead(TimestampSchema):
     elevation_gain: float | None = None
     notes: str | None = None
     stats: dict | None = None
+    start_time: time | None = None
+    end_time: time | None = None
+    calories: int | None = None
     place_id: UUID
     trip_id: UUID | None = None
 

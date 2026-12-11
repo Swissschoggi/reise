@@ -9,8 +9,20 @@ from app.core.database import get_db
 from app.models.activity import Activity
 from app.models.user import User
 from app.schemas.activity import ActivityCreate, ActivityRead, ActivityUpdate
+from app.utils.flight_api import lookup_flight
 
 router = APIRouter()
+
+
+@router.get("/lookup/flight")
+async def flight_lookup(
+    flight_number: str = Query(),
+    user: User = Depends(get_current_user),
+) -> dict:
+    result = await lookup_flight(flight_number)
+    if result:
+        return result
+    return {"flight_number": flight_number, "name": flight_number, "error": "not found"}
 
 
 @router.get("", response_model=list[ActivityRead])

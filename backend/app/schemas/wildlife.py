@@ -11,6 +11,8 @@ class WildlifeSightingCreate(BaseModel):
     count: int | None = None
     notes: str | None = None
     sighting_date: date | None = Field(None, alias="date")
+    habitat: str | None = None
+    photo_key: str | None = None
     place_id: UUID
     trip_id: UUID | None = None
 
@@ -22,6 +24,8 @@ class WildlifeSightingUpdate(BaseModel):
     count: int | None = None
     notes: str | None = None
     sighting_date: date | None = Field(None, alias="date")
+    habitat: str | None = None
+    photo_key: str | None = None
 
     model_config = ConfigDict(populate_by_name=True)
 
@@ -32,6 +36,8 @@ class WildlifeSightingRead(TimestampSchema):
     count: int | None = None
     notes: str | None = None
     sighting_date: date | None = Field(None, alias="date")
+    habitat: str | None = None
+    photo_key: str | None = None
     place_id: UUID
     trip_id: UUID | None = None
 

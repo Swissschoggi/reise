@@ -10,6 +10,7 @@ class JournalEntryCreate(BaseModel):
     title: str
     content: str
     entry_date: date | None = Field(None, alias="date")
+    mood: str | None = None
     place_id: UUID
     trip_id: UUID | None = None
 
@@ -20,6 +21,7 @@ class JournalEntryUpdate(BaseModel):
     title: str | None = None
     content: str | None = None
     entry_date: date | None = Field(None, alias="date")
+    mood: str | None = None
 
     model_config = ConfigDict(populate_by_name=True)
 
@@ -29,6 +31,7 @@ class JournalEntryRead(TimestampSchema):
     title: str
     content: str
     entry_date: date | None = Field(None, alias="date")
+    mood: str | None = None
     place_id: UUID
     trip_id: UUID | None = None
 
