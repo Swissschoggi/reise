@@ -9,12 +9,12 @@ import { CollapsibleSection, Empty, EntryCard } from "@/components/ui/InlineForm
 function PlaceDetail({ place, token, onClose }: { place: PlaceRead; token: string; onClose: () => void }) {
   const { data: trips } = useQuery<TripSummary[]>({
     queryKey: ["trips", place.id],
-    queryFn: () => api.get(`/v1/trips?place_id=${place.id}`, token).then((r) => r.json()),
+    queryFn: () => api.getJson(`/v1/trips?place_id=${place.id}`, token),
   });
 
   const { data: journalEntries } = useQuery<JournalEntry[]>({
     queryKey: ["journal", place.id],
-    queryFn: () => api.get(`/v1/journal?place_id=${place.id}`, token).then((r) => r.json()),
+    queryFn: () => api.getJson(`/v1/journal?place_id=${place.id}`, token),
   });
 
   return (
@@ -223,9 +223,8 @@ function CreatePlace({ lat, lng, token, onClose }: { lat: number; lng: number; t
 
 
   const createPlace = useMutation({
-    mutationFn: (body: Record<string, unknown>) => api.post("/v1/places", body, token),
-    onSuccess: async (res) => {
-      const place = await res.json();
+    mutationFn: (body: Record<string, unknown>) => api.postJson("/v1/places", body, token),
+    onSuccess: async (place) => {
       const promises: Promise<unknown>[] = [];
       for (const w of wildlifeItems) {
         promises.push(api.post("/v1/wildlife", { species: w.species, count: w.count, date: w.date, place_id: place.id }, token));
@@ -339,7 +338,7 @@ export default function MapPage() {
 
   const { data: places } = useQuery<PlaceSummary[]>({
     queryKey: ["places"],
-    queryFn: () => api.get("/v1/places", token).then((r) => r.json()),
+    queryFn: () => api.getJson("/v1/places", token),
     enabled: !!token,
   });
 

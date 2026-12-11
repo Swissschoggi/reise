@@ -14,13 +14,13 @@ export default function MediaPage() {
 
   const { data: allPhotos } = useQuery<MediaItem[]>({
     queryKey: ["media", "all"],
-    queryFn: () => api.get("/v1/media", token).then((r) => r.json()),
+    queryFn: () => api.getJson("/v1/media", token),
     enabled: !!token,
   });
 
   const { data: places } = useQuery<PlaceSummary[]>({
     queryKey: ["places"],
-    queryFn: () => api.get("/v1/places", token).then((r) => r.json()),
+    queryFn: () => api.getJson("/v1/places", token),
     enabled: !!token,
   });
 

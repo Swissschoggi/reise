@@ -63,15 +63,14 @@ export default function PlacesPage() {
     queryKey: ["places", search],
     queryFn: () => {
       const params = search ? `?q=${encodeURIComponent(search)}` : "";
-      return api.get(`/v1/places${params}`, token).then((r) => r.json());
+      return api.getJson(`/v1/places${params}`, token);
     },
     enabled: !!token,
   });
 
   const createPlace = useMutation({
-    mutationFn: (body: Record<string, unknown>) => api.post("/v1/places", body, token),
-    onSuccess: async (res) => {
-      const place = await res.json();
+    mutationFn: (body: Record<string, unknown>) => api.postJson("/v1/places", body, token),
+    onSuccess: async (place) => {
       const promises: Promise<unknown>[] = [];
       for (const w of wildlifeItems) promises.push(api.post("/v1/wildlife", { species: w.species, count: w.count, date: w.date, place_id: place.id }, token));
       for (const w of weatherItems) promises.push(api.post("/v1/weather", { date: w.date, temp_high: w.temp_high, temp_low: w.temp_low, condition: w.condition, place_id: place.id }, token));

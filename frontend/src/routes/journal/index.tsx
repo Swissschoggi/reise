@@ -17,19 +17,19 @@ export default function JournalPage() {
 
   const { data: entries } = useQuery<JournalEntry[]>({
     queryKey: ["journal"],
-    queryFn: () => api.get("/v1/journal", token).then((r) => r.json()),
+    queryFn: () => api.getJson("/v1/journal", token),
     enabled: !!token,
   });
 
   const { data: places } = useQuery<PlaceSummary[]>({
     queryKey: ["places"],
-    queryFn: () => api.get("/v1/places", token).then((r) => r.json()),
+    queryFn: () => api.getJson("/v1/places", token),
     enabled: !!token,
   });
 
   const { data: trips } = useQuery<TripSummary[]>({
     queryKey: ["trips"],
-    queryFn: () => api.get("/v1/trips", token).then((r) => r.json()),
+    queryFn: () => api.getJson("/v1/trips", token),
     enabled: !!token,
   });
 

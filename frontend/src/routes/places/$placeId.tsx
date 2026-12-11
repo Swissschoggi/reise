@@ -199,19 +199,19 @@ export default function PlaceDetailPage() {
 
   const { data: place } = useQuery<PlaceRead>({
     queryKey: ["place", placeId],
-    queryFn: () => api.get(`/v1/places/${placeId}`, token).then((r) => r.json()),
+    queryFn: () => api.getJson(`/v1/places/${placeId}`, token),
     enabled: !!token,
   });
 
-  const { data: trips } = useQuery<TripSummary[]>({ queryKey: ["trips", placeId], queryFn: () => api.get(`/v1/trips?place_id=${placeId}`, token).then((r) => r.json()), enabled: !!token });
-  const { data: journal } = useQuery<JournalEntry[]>({ queryKey: ["journal", placeId], queryFn: () => api.get(`/v1/journal?place_id=${placeId}`, token).then((r) => r.json()), enabled: !!token });
-  const { data: activities } = useQuery<ActivityRead[]>({ queryKey: ["activities", placeId], queryFn: () => api.get(`/v1/activities?place_id=${placeId}`, token).then((r) => r.json()), enabled: !!token });
-  const { data: wildlife } = useQuery<WildlifeSightingRead[]>({ queryKey: ["wildlife", placeId], queryFn: () => api.get(`/v1/wildlife?place_id=${placeId}`, token).then((r) => r.json()), enabled: !!token });
-  const { data: weather } = useQuery<WeatherRecordRead[]>({ queryKey: ["weather", placeId], queryFn: () => api.get(`/v1/weather?place_id=${placeId}`, token).then((r) => r.json()), enabled: !!token });
-  const { data: expenses } = useQuery<ExpenseRead[]>({ queryKey: ["expenses", placeId], queryFn: () => api.get(`/v1/expenses?place_id=${placeId}`, token).then((r) => r.json()), enabled: !!token });
-  const { data: companions } = useQuery<CompanionRead[]>({ queryKey: ["companions", placeId], queryFn: () => api.get(`/v1/companions?place_id=${placeId}`, token).then((r) => r.json()), enabled: !!token });
-  const { data: accommodations } = useQuery<AccommodationRead[]>({ queryKey: ["accommodations", placeId], queryFn: () => api.get(`/v1/accommodations?place_id=${placeId}`, token).then((r) => r.json()), enabled: !!token });
-  const { data: bucketItems } = useQuery<BucketListItemRead[]>({ queryKey: ["bucket-list", placeId], queryFn: () => api.get(`/v1/bucket-list?place_id=${placeId}`, token).then((r) => r.json()), enabled: !!token });
+  const { data: trips } = useQuery<TripSummary[]>({ queryKey: ["trips", placeId], queryFn: () => api.getJson(`/v1/trips?place_id=${placeId}`, token), enabled: !!token });
+  const { data: journal } = useQuery<JournalEntry[]>({ queryKey: ["journal", placeId], queryFn: () => api.getJson(`/v1/journal?place_id=${placeId}`, token), enabled: !!token });
+  const { data: activities } = useQuery<ActivityRead[]>({ queryKey: ["activities", placeId], queryFn: () => api.getJson(`/v1/activities?place_id=${placeId}`, token), enabled: !!token });
+  const { data: wildlife } = useQuery<WildlifeSightingRead[]>({ queryKey: ["wildlife", placeId], queryFn: () => api.getJson(`/v1/wildlife?place_id=${placeId}`, token), enabled: !!token });
+  const { data: weather } = useQuery<WeatherRecordRead[]>({ queryKey: ["weather", placeId], queryFn: () => api.getJson(`/v1/weather?place_id=${placeId}`, token), enabled: !!token });
+  const { data: expenses } = useQuery<ExpenseRead[]>({ queryKey: ["expenses", placeId], queryFn: () => api.getJson(`/v1/expenses?place_id=${placeId}`, token), enabled: !!token });
+  const { data: companions } = useQuery<CompanionRead[]>({ queryKey: ["companions", placeId], queryFn: () => api.getJson(`/v1/companions?place_id=${placeId}`, token), enabled: !!token });
+  const { data: accommodations } = useQuery<AccommodationRead[]>({ queryKey: ["accommodations", placeId], queryFn: () => api.getJson(`/v1/accommodations?place_id=${placeId}`, token), enabled: !!token });
+  const { data: bucketItems } = useQuery<BucketListItemRead[]>({ queryKey: ["bucket-list", placeId], queryFn: () => api.getJson(`/v1/bucket-list?place_id=${placeId}`, token), enabled: !!token });
 
   const updatePlace = useMutation({
     mutationFn: (body: Record<string, unknown>) => api.patch(`/v1/places/${placeId}`, body, token),

@@ -9,31 +9,35 @@ export default function HomePage() {
 
   const { data: places } = useQuery<PlaceSummary[]>({
     queryKey: ["places"],
-    queryFn: () => api.get("/v1/places", token).then((r) => r.json()),
+    queryFn: () => api.getJson("/v1/places", token),
     enabled: !!token,
   });
 
   const { data: trips } = useQuery<TripSummary[]>({
     queryKey: ["trips"],
-    queryFn: () => api.get("/v1/trips", token).then((r) => r.json()),
+    queryFn: () => api.getJson("/v1/trips", token),
     enabled: !!token,
   });
 
   const { data: journal } = useQuery<JournalEntry[]>({
     queryKey: ["journal"],
-    queryFn: () => api.get("/v1/journal", token).then((r) => r.json()),
+    queryFn: () => api.getJson("/v1/journal", token),
     enabled: !!token,
   });
 
   const { data: expenses } = useQuery<ExpenseRead[]>({
     queryKey: ["expenses"],
-    queryFn: () => api.get("/v1/expenses", token).then((r) => r.json()),
+    queryFn: () => api.getJson("/v1/expenses", token),
     enabled: !!token,
   });
 
-  const totalExpenses = expenses?.reduce((s, e) => s + e.amount, 0) ?? 0;
-  const recentPlaces = places?.slice(-5).reverse();
-  const recentEntries = journal?.slice(-3).reverse();
+  const placeList = Array.isArray(places) ? places : [];
+  const tripList = Array.isArray(trips) ? trips : [];
+  const journalList = Array.isArray(journal) ? journal : [];
+  const expenseList = Array.isArray(expenses) ? expenses : [];
+  const totalExpenses = expenseList.reduce((s, e) => s + e.amount, 0);
+  const recentPlaces = placeList.slice(-5).reverse();
+  const recentEntries = journalList.slice(-3).reverse();
 
   return (
     <div className="mx-auto max-w-3xl h-full overflow-y-auto p-8">
@@ -48,15 +52,15 @@ export default function HomePage() {
 
       <div className="mb-10 grid grid-cols-4 gap-6">
         <Link to="/places" className="group">
-          <p className="text-2xl font-thin text-neutral-100 group-hover:text-white transition-colors">{places?.length ?? "—"}</p>
+          <p className="text-2xl font-thin text-neutral-100 group-hover:text-white transition-colors">{placeList.length}</p>
           <p className="text-[10px] tracking-[0.2em] text-neutral-700 mt-1">PLACES</p>
         </Link>
         <Link to="/trips" className="group">
-          <p className="text-2xl font-thin text-neutral-100 group-hover:text-white transition-colors">{trips?.length ?? "—"}</p>
+          <p className="text-2xl font-thin text-neutral-100 group-hover:text-white transition-colors">{tripList.length}</p>
           <p className="text-[10px] tracking-[0.2em] text-neutral-700 mt-1">TRIPS</p>
         </Link>
         <Link to="/journal" className="group">
-          <p className="text-2xl font-thin text-neutral-100 group-hover:text-white transition-colors">{journal?.length ?? "—"}</p>
+          <p className="text-2xl font-thin text-neutral-100 group-hover:text-white transition-colors">{journalList.length}</p>
           <p className="text-[10px] tracking-[0.2em] text-neutral-700 mt-1">ENTRIES</p>
         </Link>
         <Link to="/expenses" className="group">
@@ -101,7 +105,7 @@ export default function HomePage() {
           <h2 className="text-xs tracking-[0.2em] text-neutral-600 mb-4">RECENT JOURNAL ENTRIES</h2>
           <div className="space-y-4">
             {recentEntries?.map((entry) => {
-              const place = places?.find((p) => p.id === entry.place_id);
+              const place = placeList.find((p) => p.id === entry.place_id);
               return (
                 <div key={entry.id} className="border-l-2 border-neutral-800 pl-4">
                   <p className="text-sm text-neutral-400">{entry.title}</p>

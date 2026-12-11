@@ -13,7 +13,7 @@ export function PhotoGallery({ placeId, token }: { placeId: string; token: strin
 
   const { data: photos } = useQuery<MediaItem[]>({
     queryKey: ["photos", placeId],
-    queryFn: () => api.get(`/v1/media?place_id=${placeId}`, token).then((r) => r.json()),
+    queryFn: () => api.getJson(`/v1/media?place_id=${placeId}`, token),
     enabled: !!token,
   });
 

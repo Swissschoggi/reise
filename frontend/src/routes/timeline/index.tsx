@@ -27,7 +27,7 @@ export default function TimelinePage() {
 
   const { data, isLoading } = useQuery<TimelineItem[]>({
     queryKey: ["timeline"],
-    queryFn: () => api.get("/v1/timeline", token).then((r) => r.json()).then((d) => d.items),
+    queryFn: () => api.getJson("/v1/timeline", token).then((d) => d.items),
     enabled: !!token,
   });
 

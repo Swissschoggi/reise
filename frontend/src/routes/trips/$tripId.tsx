@@ -21,49 +21,49 @@ export default function TripDetailPage() {
 
   const { data: trip } = useQuery<TripRead>({
     queryKey: ["trip", tripId],
-    queryFn: () => api.get(`/v1/trips/${tripId}`, token).then((r) => r.json()),
+    queryFn: () => api.getJson(`/v1/trips/${tripId}`, token),
     enabled: !!token,
   });
 
   const { data: place } = useQuery<PlaceRead>({
     queryKey: ["place", trip?.place_id],
-    queryFn: () => api.get(`/v1/places/${trip!.place_id}`, token).then((r) => r.json()),
+    queryFn: () => api.getJson(`/v1/places/${trip!.place_id}`, token),
     enabled: !!token && !!trip?.place_id,
   });
 
   const { data: journal } = useQuery<JournalEntry[]>({
     queryKey: ["journal", tripId],
-    queryFn: () => api.get(`/v1/journal?trip_id=${tripId}`, token).then((r) => r.json()),
+    queryFn: () => api.getJson(`/v1/journal?trip_id=${tripId}`, token),
     enabled: !!token,
   });
 
   const { data: activities } = useQuery<ActivityRead[]>({
     queryKey: ["activities", tripId],
-    queryFn: () => api.get(`/v1/activities?trip_id=${tripId}`, token).then((r) => r.json()),
+    queryFn: () => api.getJson(`/v1/activities?trip_id=${tripId}`, token),
     enabled: !!token,
   });
 
   const { data: expenses } = useQuery<ExpenseRead[]>({
     queryKey: ["expenses", tripId],
-    queryFn: () => api.get(`/v1/expenses?trip_id=${tripId}`, token).then((r) => r.json()),
+    queryFn: () => api.getJson(`/v1/expenses?trip_id=${tripId}`, token),
     enabled: !!token,
   });
 
   const { data: media } = useQuery<MediaItem[]>({
     queryKey: ["media", tripId],
-    queryFn: () => api.get(`/v1/media?trip_id=${tripId}`, token).then((r) => r.json()),
+    queryFn: () => api.getJson(`/v1/media?trip_id=${tripId}`, token),
     enabled: !!token,
   });
 
   const { data: accommodations } = useQuery<AccommodationRead[]>({
     queryKey: ["accommodations", tripId],
-    queryFn: () => api.get(`/v1/accommodations?trip_id=${tripId}`, token).then((r) => r.json()),
+    queryFn: () => api.getJson(`/v1/accommodations?trip_id=${tripId}`, token),
     enabled: !!token,
   });
 
   const { data: gear } = useQuery<GearItemRead[]>({
     queryKey: ["gear", tripId],
-    queryFn: () => api.get(`/v1/gear?trip_id=${tripId}`, token).then((r) => r.json()),
+    queryFn: () => api.getJson(`/v1/gear?trip_id=${tripId}`, token),
     enabled: !!token,
   });
 

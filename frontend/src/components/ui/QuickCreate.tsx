@@ -116,7 +116,7 @@ function JournalForm({ onSuccess, token }: { onSuccess: () => void; token: strin
   const [date, setDate] = useState("");
   const [placeId, setPlaceId] = useState("");
 
-  const { data: places } = useQuery<PlaceSummary[]>({ queryKey: ["places"], queryFn: () => api.get("/v1/places", token).then((r) => r.json()), enabled: !!token });
+  const { data: places } = useQuery<PlaceSummary[]>({ queryKey: ["places"], queryFn: () => api.getJson("/v1/places", token), enabled: !!token });
 
   const create = useMutation({
     mutationFn: (body: Record<string, unknown>) => api.post("/v1/journal", body, token),
@@ -163,7 +163,7 @@ function ActivityForm({ onSuccess, token }: { onSuccess: () => void; token: stri
   const [flightNo, setFlightNo] = useState("");
   const [lookingUp, setLookingUp] = useState(false);
 
-  const { data: places } = useQuery<PlaceSummary[]>({ queryKey: ["places"], queryFn: () => api.get("/v1/places", token).then((r) => r.json()), enabled: !!token });
+  const { data: places } = useQuery<PlaceSummary[]>({ queryKey: ["places"], queryFn: () => api.getJson("/v1/places", token), enabled: !!token });
 
   const create = useMutation({
     mutationFn: (body: Record<string, unknown>) => api.post("/v1/activities", body, token),
@@ -253,7 +253,7 @@ function ExpenseForm({ onSuccess, token }: { onSuccess: () => void; token: strin
   const [category, setCategory] = useState("");
   const [placeId, setPlaceId] = useState("");
 
-  const { data: places } = useQuery<PlaceSummary[]>({ queryKey: ["places"], queryFn: () => api.get("/v1/places", token).then((r) => r.json()), enabled: !!token });
+  const { data: places } = useQuery<PlaceSummary[]>({ queryKey: ["places"], queryFn: () => api.getJson("/v1/places", token), enabled: !!token });
 
   const create = useMutation({
     mutationFn: (body: Record<string, unknown>) => api.post("/v1/expenses", body, token),
@@ -315,7 +315,7 @@ function PhotoForm({ onSuccess, token }: { onSuccess: () => void; token: string 
   const [file, setFile] = useState<File | null>(null);
   const [placeId, setPlaceId] = useState("");
 
-  const { data: places } = useQuery<PlaceSummary[]>({ queryKey: ["places"], queryFn: () => api.get("/v1/places", token).then((r) => r.json()), enabled: !!token });
+  const { data: places } = useQuery<PlaceSummary[]>({ queryKey: ["places"], queryFn: () => api.getJson("/v1/places", token), enabled: !!token });
 
   const create = useMutation({
     mutationFn: async ({ file, placeId }: { file: File; placeId: string }) => {

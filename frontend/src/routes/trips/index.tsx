@@ -17,13 +17,13 @@ export default function TripsPage() {
 
   const { data: trips } = useQuery<TripRead[]>({
     queryKey: ["trips"],
-    queryFn: () => api.get("/v1/trips", token).then((r) => r.json()),
+    queryFn: () => api.getJson("/v1/trips", token),
     enabled: !!token,
   });
 
   const { data: places } = useQuery<PlaceSummary[]>({
     queryKey: ["places"],
-    queryFn: () => api.get("/v1/places", token).then((r) => r.json()),
+    queryFn: () => api.getJson("/v1/places", token),
     enabled: !!token,
   });
 

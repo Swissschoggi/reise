@@ -27,19 +27,19 @@ export default function ExpensesPage() {
 
   const { data: expenses } = useQuery<ExpenseRead[]>({
     queryKey: ["expenses"],
-    queryFn: () => api.get("/v1/expenses", token).then((r) => r.json()),
+    queryFn: () => api.getJson("/v1/expenses", token),
     enabled: !!token,
   });
 
   const { data: places } = useQuery<PlaceSummary[]>({
     queryKey: ["places"],
-    queryFn: () => api.get("/v1/places", token).then((r) => r.json()),
+    queryFn: () => api.getJson("/v1/places", token),
     enabled: !!token,
   });
 
   const { data: trips } = useQuery<TripSummary[]>({
     queryKey: ["trips"],
-    queryFn: () => api.get("/v1/trips", token).then((r) => r.json()),
+    queryFn: () => api.getJson("/v1/trips", token),
     enabled: !!token,
   });
 
@@ -70,8 +70,9 @@ export default function ExpensesPage() {
     });
   }
 
-  const total = expenses?.reduce((sum, e) => sum + e.amount, 0) ?? 0;
-  const byCategory = expenses ? groupBy(expenses, (e) => e.category ?? "Other") : {};
+  const expenseList = Array.isArray(expenses) ? expenses : [];
+  const total = expenseList.reduce((sum, e) => sum + e.amount, 0);
+  const byCategory = groupBy(expenseList, (e) => e.category ?? "Other");
   const maxCat = Math.max(...Object.values(byCategory).map((items) => items.reduce((s, e) => s + e.amount, 0)), 1);
 
   return (
