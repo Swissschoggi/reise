@@ -27,6 +27,7 @@ account on first visit. Database migrations run automatically on startup.
 | `POSTGRES_USER` / `POSTGRES_PASSWORD` / `POSTGRES_DB` | Bundled database credentials |
 | `DATABASE_URL` | Optional; point at an external Postgres instead of the bundled `db` |
 | `APP_PORT` | Host port to publish (default `8000`) |
+| `PORT` | Port the app listens on inside the container (default `8000`) |
 | `CORS_ORIGINS` | Comma-separated origins, only needed for a separate frontend |
 | `WEATHERAPI_KEY`, `AVIATIONSTACK_KEY`, `IMMICH_URL`, `IMMICH_KEY`, `TAUCHE_API_KEY` | Optional integrations |
 

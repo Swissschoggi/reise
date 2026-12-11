@@ -23,6 +23,7 @@ services:
       db:
         condition: service_healthy
     environment:
+      PORT: ${PORT:-8000}
       DATABASE_URL: ${DATABASE_URL:-postgresql+asyncpg://${POSTGRES_USER:-reise}:${POSTGRES_PASSWORD:-reise}@db:5432/${POSTGRES_DB:-reise}}
       SECRET_KEY: ${SECRET_KEY:-change-me-to-a-long-random-string}
       DEBUG: ${DEBUG:-false}
@@ -33,7 +34,7 @@ services:
       IMMICH_KEY: ${IMMICH_KEY:-}
       TAUCHE_API_KEY: ${TAUCHE_API_KEY:-}
     ports:
-      - "${APP_PORT:-8000}:8000"
+      - "${APP_PORT:-8000}:${PORT:-8000}"
     volumes:
       - uploads:/app/static/uploads
     healthcheck:
@@ -42,7 +43,7 @@ services:
           "CMD",
           "python",
           "-c",
-          "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health')",
+          "import os, urllib.request; urllib.request.urlopen('http://localhost:' + os.environ.get('PORT', '8000') + '/api/health')",
         ]
       interval: 30s
       timeout: 5s
