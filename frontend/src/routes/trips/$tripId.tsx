@@ -6,6 +6,7 @@ import { useAuth } from "@/lib/auth";
 import { TripItinerary } from "@/components/trip/TripItinerary";
 import { TripBookings } from "@/components/trip/TripBookings";
 import { TripDocuments } from "@/components/trip/TripDocuments";
+import { TripAssistant } from "@/components/trip/TripAssistant";
 import { TripCosts } from "@/components/trip/TripCosts";
 import { TripPacking } from "@/components/trip/TripPacking";
 import type { TripRead, PlaceRead, PlaceSummary, JournalEntry, ActivityRead, MediaItem, AccommodationRead, GearItemRead } from "@/lib/types";
@@ -197,6 +198,7 @@ export default function TripDetailPage() {
             <div className="flex items-start justify-between">
               <h1 className="text-2xl font-thin tracking-[0.05em] text-neutral-100">{trip.title}</h1>
               <div className="flex gap-4">
+                <TripAssistant tripId={tripId} token={token} />
                 {trip.share_token ? (
                   <>
                     <button onClick={copyShareLink}

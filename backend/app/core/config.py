@@ -25,6 +25,9 @@ class Settings(BaseSettings):
     immich_url: str = ""
     immich_key: str = ""
     tauche_api_key: str = ""
+    openai_api_key: str = ""
+    openai_base_url: str = "https://api.openai.com/v1"
+    openai_model: str = "gpt-4o-mini"
 
     model_config = {"env_file": ".env", "extra": "allow"}
 

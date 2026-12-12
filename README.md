@@ -40,5 +40,6 @@ host publishing in `docker-compose.dev.yml` only.
 | `APP_PORT` | Local only: host port published by `docker-compose.dev.yml` |
 | `CORS_ORIGINS` | Comma-separated origins, only needed for a separate frontend |
 | `WEATHERAPI_KEY`, `AVIATIONSTACK_KEY`, `IMMICH_URL`, `IMMICH_KEY`, `TAUCHE_API_KEY` | Optional integrations |
+| `OPENAI_API_KEY` / `OPENAI_BASE_URL` / `OPENAI_MODEL` | Optional AI assistant (OpenAI-compatible endpoint; base URL defaults to OpenAI, model to `gpt-4o-mini`) |
 
 Database data and uploaded media persist in the `pgdata` and `uploads` volumes.
