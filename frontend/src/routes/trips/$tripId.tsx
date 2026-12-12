@@ -210,6 +210,8 @@ export default function TripDetailPage() {
                   <button onClick={() => shareTrip.mutate()}
                     className="text-[9px] tracking-wider text-neutral-700 hover:text-neutral-500 transition-colors">SHARE</button>
                 )}
+                <Link to="/trips/$tripId/print" params={{ tripId }}
+                  className="text-[9px] tracking-wider text-neutral-700 hover:text-neutral-500 transition-colors">PDF</Link>
                 <button onClick={startEdit}
                   className="text-[9px] tracking-wider text-neutral-700 hover:text-neutral-500 transition-colors">EDIT</button>
               <button onClick={() => { if (confirm("Delete this trip?")) deleteTrip.mutate(); }}

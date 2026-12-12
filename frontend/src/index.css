@@ -25,3 +25,11 @@
 .animate-fade-in {
   animation: fade-in 0.2s ease-out;
 }
+
+@media print {
+  html, body { background: #fff !important; }
+  .no-print { display: none !important; }
+  .print-page { background: #fff !important; color: #111 !important; }
+  .print-page a { color: #111 !important; text-decoration: none !important; }
+  @page { margin: 16mm; }
+}

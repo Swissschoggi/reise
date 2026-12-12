@@ -57,7 +57,7 @@ function RootLayout() {
 
   return (
     <div className="flex h-dvh flex-col bg-neutral-950 text-neutral-100 antialiased">
-      <header className="flex items-center justify-between border-b border-neutral-900 px-6 py-3">
+      <header className="no-print flex items-center justify-between border-b border-neutral-900 px-6 py-3">
         <Link to="/" className="text-base font-light tracking-[0.2em] text-neutral-100">
           REISE
         </Link>
@@ -101,7 +101,7 @@ function RootLayout() {
 
       <button
         onClick={() => setShowQuickCreate(true)}
-        className="fixed bottom-6 right-6 z-40 flex h-12 w-12 items-center justify-center rounded-full border border-neutral-700 bg-neutral-900 text-lg text-neutral-400 shadow-lg hover:border-neutral-500 hover:text-neutral-200 transition-all"
+        className="no-print fixed bottom-6 right-6 z-40 flex h-12 w-12 items-center justify-center rounded-full border border-neutral-700 bg-neutral-900 text-lg text-neutral-400 shadow-lg hover:border-neutral-500 hover:text-neutral-200 transition-all"
       >
         +
       </button>
@@ -163,6 +163,12 @@ export const tripIdRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/trips/$tripId",
   component: lazyRouteComponent(() => import("./trips/$tripId")),
+});
+
+export const tripPrintRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/trips/$tripId/print",
+  component: lazyRouteComponent(() => import("./trips/$tripId.print")),
 });
 
 export const journalRoute = createRoute({
