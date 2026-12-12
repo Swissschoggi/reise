@@ -15,6 +15,7 @@ from app.models.cost import ExpensePayment, ExpenseShare, TripParticipant
 from app.models.packing import PackingItem, TripTodo
 from app.models.booking import Booking, BookingAttachment
 from app.models.document import TripDocument
+from app.models.tour import Tour
 
 __all__ = [
     "Base",
@@ -39,4 +40,5 @@ __all__ = [
     "Booking",
     "BookingAttachment",
     "TripDocument",
+    "Tour",
 ]

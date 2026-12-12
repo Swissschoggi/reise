@@ -6,6 +6,7 @@ import { useAuth } from "@/lib/auth";
 import { TripItinerary } from "@/components/trip/TripItinerary";
 import { TripBookings } from "@/components/trip/TripBookings";
 import { TripDocuments } from "@/components/trip/TripDocuments";
+import { TripTours } from "@/components/trip/TripTours";
 import { TripAssistant } from "@/components/trip/TripAssistant";
 import { TripCosts } from "@/components/trip/TripCosts";
 import { TripPacking } from "@/components/trip/TripPacking";
@@ -265,6 +266,8 @@ export default function TripDetailPage() {
         <TripBookings tripId={tripId} currency={trip.currency} token={token} />
 
         <TripDocuments tripId={tripId} token={token} />
+
+        <TripTours tripId={tripId} token={token} />
 
         <TripPacking tripId={tripId} token={token} />
 

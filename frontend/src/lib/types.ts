@@ -441,3 +441,21 @@ export interface TripDocument {
   created_at: string;
   updated_at: string | null;
 }
+
+export interface Tour {
+  id: string;
+  trip_id: string;
+  name: string;
+  tour_type: string;
+  date: string | null;
+  distance_km: number | null;
+  ascent_m: number | null;
+  descent_m: number | null;
+  duration_minutes: number | null;
+  point_count: number;
+  points: number[][] | null;
+  notes: string | null;
+  file_key: string | null;
+  created_at: string;
+  updated_at: string | null;
+}

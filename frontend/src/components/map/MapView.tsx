@@ -17,6 +17,7 @@ interface MapViewProps {
   longitude?: number;
   zoom?: number;
   places?: PlaceSummary[];
+  track?: { lat: number; lng: number }[];
   selectedPlaceId?: string | null;
   onPlaceClick?: (place: PlaceSummary) => void;
   onMapClick?: (lat: number, lng: number) => void;
@@ -27,7 +28,7 @@ export interface MapViewHandle {
 }
 
 export const MapView = forwardRef<MapViewHandle, MapViewProps>(function MapView(
-  { latitude = 46.818, longitude = 8.227, zoom = 8, places = [], selectedPlaceId, onPlaceClick, onMapClick },
+  { latitude = 46.818, longitude = 8.227, zoom = 8, places = [], track, selectedPlaceId, onPlaceClick, onMapClick },
   ref,
 ) {
   const mapContainer = useRef<HTMLDivElement>(null);
@@ -110,6 +111,49 @@ export const MapView = forwardRef<MapViewHandle, MapViewProps>(function MapView(
       }
     });
   }, [selectedPlaceId, places]);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map) return;
+
+    const apply = () => {
+      if (!track || track.length < 2) {
+        if (map.getLayer("track-line")) map.removeLayer("track-line");
+        if (map.getSource("track")) map.removeSource("track");
+        return;
+      }
+
+      const data = {
+        type: "Feature",
+        properties: {},
+        geometry: {
+          type: "LineString",
+          coordinates: track.map((point) => [point.lng, point.lat]),
+        },
+      };
+
+      const source = map.getSource("track") as maplibregl.GeoJSONSource | undefined;
+      if (source) {
+        source.setData(data as never);
+      } else {
+        map.addSource("track", { type: "geojson", data: data as never });
+        map.addLayer({
+          id: "track-line",
+          type: "line",
+          source: "track",
+          layout: { "line-join": "round", "line-cap": "round" },
+          paint: { "line-color": "#f5f5f5", "line-width": 2, "line-opacity": 0.85 },
+        });
+      }
+
+      const bounds = new maplibregl.LngLatBounds();
+      track.forEach((point) => bounds.extend([point.lng, point.lat]));
+      map.fitBounds(bounds, { padding: 40, duration: 0, maxZoom: 14 });
+    };
+
+    if (map.isStyleLoaded()) apply();
+    else map.once("load", apply);
+  }, [track]);
 
   return <div ref={mapContainer} className="h-full w-full" />;
 });

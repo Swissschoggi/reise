@@ -23,6 +23,7 @@ from app.api.v1 import (
     public,
     search,
     timeline,
+    tours,
     trips,
     users,
     weather,
@@ -36,6 +37,7 @@ router.include_router(geocode.router, tags=["geocode"])
 router.include_router(users.router, prefix="/users", tags=["users"])
 router.include_router(places.router, prefix="/places", tags=["places"])
 router.include_router(trips.router, prefix="/trips", tags=["trips"])
+router.include_router(tours.router, prefix="/tours", tags=["tours"])
 router.include_router(bookings.router, prefix="/bookings", tags=["bookings"])
 router.include_router(documents.router, prefix="/documents", tags=["documents"])
 router.include_router(activities.router, prefix="/activities", tags=["activities"])
