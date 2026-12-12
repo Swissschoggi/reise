@@ -5,6 +5,7 @@ import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { TripItinerary } from "@/components/trip/TripItinerary";
 import { TripBookings } from "@/components/trip/TripBookings";
+import { TripDocuments } from "@/components/trip/TripDocuments";
 import { TripCosts } from "@/components/trip/TripCosts";
 import { TripPacking } from "@/components/trip/TripPacking";
 import type { TripRead, PlaceRead, PlaceSummary, JournalEntry, ActivityRead, MediaItem, AccommodationRead, GearItemRead } from "@/lib/types";
@@ -258,6 +259,8 @@ export default function TripDetailPage() {
         />
 
         <TripBookings tripId={tripId} currency={trip.currency} token={token} />
+
+        <TripDocuments tripId={tripId} token={token} />
 
         <TripPacking tripId={tripId} token={token} />
 

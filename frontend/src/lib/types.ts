@@ -427,3 +427,17 @@ export interface AtlasStats {
   };
   countries: AtlasCountry[];
 }
+
+export interface TripDocument {
+  id: string;
+  trip_id: string;
+  filename: string;
+  file_key: string;
+  file_size: number | null;
+  mimetype: string | null;
+  title: string | null;
+  category: string;
+  day: string | null;
+  created_at: string;
+  updated_at: string | null;
+}
