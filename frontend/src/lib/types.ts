@@ -402,3 +402,28 @@ export interface PublicTrip {
   costs: CostSummary;
   points: PublicPoint[];
 }
+
+export interface AtlasSpend {
+  currency: string;
+  amount: number;
+}
+
+export interface AtlasCountry {
+  country: string;
+  trips: number;
+  days: number;
+  first_date: string | null;
+  last_date: string | null;
+  spend: AtlasSpend[];
+}
+
+export interface AtlasStats {
+  totals: {
+    trips: number;
+    countries: number;
+    days: number;
+    upcoming: number;
+    spend: AtlasSpend[];
+  };
+  countries: AtlasCountry[];
+}

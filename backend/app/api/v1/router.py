@@ -3,6 +3,7 @@ from fastapi import APIRouter
 from app.api.v1 import (
     accommodation,
     activities,
+    atlas,
     auth,
     bookings,
     bucket_list,
@@ -42,6 +43,7 @@ router.include_router(wildlife.router, prefix="/wildlife", tags=["wildlife"])
 router.include_router(weather.router, prefix="/weather", tags=["weather"])
 router.include_router(gear.router, prefix="/gear", tags=["gear"])
 router.include_router(timeline.router, prefix="/timeline", tags=["timeline"])
+router.include_router(atlas.router, prefix="/atlas", tags=["atlas"])
 router.include_router(itinerary.router, prefix="/itinerary", tags=["itinerary"])
 router.include_router(packing.packing_router, prefix="/packing", tags=["packing"])
 router.include_router(packing.todos_router, prefix="/todos", tags=["todos"])

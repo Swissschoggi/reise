@@ -68,6 +68,9 @@ function RootLayout() {
           <Link to="/map" className="hover:text-neutral-300 transition-colors" activeProps={{ className: "text-neutral-300" }}>
             MAP
           </Link>
+          <Link to="/atlas" className="hover:text-neutral-300 transition-colors" activeProps={{ className: "text-neutral-300" }}>
+            ATLAS
+          </Link>
           <Link to="/places" className="hover:text-neutral-300 transition-colors" activeProps={{ className: "text-neutral-300" }}>
             PLACES
           </Link>
@@ -130,6 +133,12 @@ export const mapRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/map",
   component: lazyRouteComponent(() => import("./map")),
+});
+
+export const atlasRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/atlas",
+  component: lazyRouteComponent(() => import("./atlas")),
 });
 
 export const placesIndexRoute = createRoute({
